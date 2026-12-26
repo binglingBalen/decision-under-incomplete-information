@@ -23,7 +23,7 @@
 | 05 · [改完以后，随时退回旧方案就安全吗？](./05-errors-and-fallback.md) | 共享预测误差能消掉多少？如何同时核证完整替换和允许的回退方式？ | [差分误差](./05-errors-and-fallback.md#errors)、[联合准入](./05-errors-and-fallback.md#rollback)、[查询与最大割](./05-errors-and-fallback.md#cut)、[真实标注](./05-errors-and-fallback.md#labels)、[穷举校验](./05-errors-and-fallback.md#code) |
 | 06 · [能认出多少后继，值得花多少次试验？](./06-shared-feedback.md) | 一次试验能帮助很多候选时，为了既安全又能发现改善，最少要花多少？ | [三种程序的匹配费用](./06-shared-feedback.md#result)、[直接构造](./06-shared-feedback.md#construct)、[必要费用](./06-shared-feedback.md#lower)、[重复定位](./06-shared-feedback.md#revisit)、[有限分离](./06-shared-feedback.md#numbers) |
 
-以上六篇及 [第二篇补论　收到几份消息，能确定多少原文？](./02a-erasure-and-rate.md) 都含可独立执行的 Python 3.10+ 标准库代码和预期输出。按文中顺序运行完整代码块，保留断言。第 2 篇的构造器区分已证不可能、已找到编码与当前未决三种情况。
+以上六篇、[第二篇补论　收到几份消息，能确定多少原文？](./02a-erasure-and-rate.md) 和[第二篇续论　合在一起，能多排除多少可能？](./02b-joint-observations.md)都含可独立执行的 Python 3.10+ 标准库代码和预期输出。按文中顺序运行完整代码块，保留断言。第 2 篇的构造器区分已证不可能、已找到编码与当前未决三种情况。
 
 ### 八条目前可以用的结论
 
@@ -41,7 +41,7 @@
 
 - **标注能否复用，取决于观察方式。** 在[八个选择位的共享出口试验](./06-shared-feedback.md#numbers)里，所有世界的误放上限为 5%，最佳改善达到 $1/64$ 时的遗漏上限也是 5%。看得见全部出口身份时，4,726 次标注足够。隐藏身份后，任何合格程序的整数硬预算至少为 20,941。若能主动指定并重访出口，最优费用又会改变。
 
-[第二篇补论](./02a-erasure-and-rate.md#scope) 把“任意 $k$ 份完整恢复”放宽为允许少量或大量擦除。它区分单份最优、各层同时最优及渐近码率，给出[少于门槛的界](./02a-erasure-and-rate.md#below)、[有限块高层折线](./02a-erasure-and-rate.md#above)与[一个 12 位反例](./02a-erasure-and-rate.md#test)。这里的数学主张按文中模型理解，不作优先权声明。
+[第二篇补论](./02a-erasure-and-rate.md#scope) 把“任意 $k$ 份完整恢复”放宽为允许少量或大量擦除。它区分单份最优、各层同时最优及渐近码率，给出[少于门槛的界](./02a-erasure-and-rate.md#below)、[有限块高层折线](./02a-erasure-and-rate.md#above)与[一个 12 位反例](./02a-erasure-and-rate.md#test)。[第二篇续论](./02b-joint-observations.md)接着给出[联合观察的有限误差界](./02b-joint-observations.md#change)、[单份用满时的最低费用](./02b-joint-observations.md#cost)和[高层渐近区域](./02b-joint-observations.md#curve)。用[五份各九位](./02b-joint-observations.md#example)的构造可以手算所有层，还能检查几个单独可行的数字能否共用一套编码。这里的数学主张按文中模型理解，不作优先权声明。
 
 [第一篇 v0.2 勘误](./01-memory-and-recall.md#sec4) 修正了对相关线索的判断。单条线索分布不变，改变它们的联合分布，可以使最佳平均回查费上升或下降。原有的记忆下界和三门数表不变。
 
