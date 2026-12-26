@@ -22,10 +22,11 @@
 | 04 · [比较两个方案，必须把它们分别算完吗？](./04-computing-differences.md) | 只付费读取未知过程的局部转移，怎样发现可以消去的部分？ | [必要行集](./04-computing-differences.md#support)、[含发现费的两倍保证](./04-computing-differences.md#discovery)、[严格分离](./04-computing-differences.md#separation)、[有理数复算](./04-computing-differences.md#code) |
 | 05 · [改完以后，随时退回旧方案就安全吗？](./05-errors-and-fallback.md) | 共享预测误差能消掉多少？如何同时核证完整替换和允许的回退方式？ | [差分误差](./05-errors-and-fallback.md#errors)、[联合准入](./05-errors-and-fallback.md#rollback)、[查询与最大割](./05-errors-and-fallback.md#cut)、[真实标注](./05-errors-and-fallback.md#labels)、[穷举校验](./05-errors-and-fallback.md#code) |
 | 06 · [能认出多少后继，值得花多少次试验？](./06-shared-feedback.md) | 一次试验能帮助很多候选时，为了既安全又能发现改善，最少要花多少？ | [三种程序的匹配费用](./06-shared-feedback.md#result)、[直接构造](./06-shared-feedback.md#construct)、[必要费用](./06-shared-feedback.md#lower)、[重复定位](./06-shared-feedback.md#revisit)、[有限分离](./06-shared-feedback.md#numbers) |
+| 07 · [让接收者自己选答，能省下多少通信？](./07-choosing-answers.md) | 当交付的位置可以选择，但几人的结果要共同合格，事先固定位置会浪费多少信息？ | [列表与信息下界](./07-choosing-answers.md#list)、[严格分离](./07-choosing-answers.md#separation)、[组合判据](./07-choosing-answers.md#boundary)、[从零建表](./07-choosing-answers.md#verify) |
 
-以上六篇、[第二篇补论　收到几份消息，能确定多少原文？](./02a-erasure-and-rate.md) 和[第二篇续论　合在一起，能多排除多少可能？](./02b-joint-observations.md)都含可独立执行的 Python 3.10+ 标准库代码和预期输出。按文中顺序运行完整代码块，保留断言。第 2 篇的构造器区分已证不可能、已找到编码与当前未决三种情况。
+以上七篇、[第二篇补论　收到几份消息，能确定多少原文？](./02a-erasure-and-rate.md) 和[第二篇续论　合在一起，能多排除多少可能？](./02b-joint-observations.md)都含可独立执行的 Python 3.10+ 标准库代码和预期输出。按文中顺序运行完整代码块，保留断言。第 2 篇的构造器区分已证不可能、已找到编码与当前未决三种情况。
 
-### 八条目前可以用的结论
+### 九条目前可以用的结论
 
 - **顺序会改变代价。** 三道门各禁一个按钮，提示消失后才点名。最终只留两位，整段看完再压缩的最低平均回查率为 $14/81$。若每一步都只能留两位，最低是 $15/81$。中途允许五个状态即可恢复前一结果。这里要求每次都答对，按 27 种配置与三种点名等权计费。
 - **单独使用有一道门槛。** 将独立公平比特编成 $m$ 份固定长度的确定摘要，要求任意 $k$ 份无错恢复原文，不另要求更小组完整恢复，$m>k\ge2$。若总位率要趋近 $m/k$，各份能同时保证的平均单独读出比例至多为 $1/m$，且能达到。即使各份自己选择读哪些位置，超过这条线也要付出正的一阶额外费用。
@@ -40,6 +41,8 @@
 - **整套替换打平，局部回退仍可能造成损失。** 在[三点模型](./05-errors-and-fallback.md#cut)中，这个损失最多可达 $1/3$。一类同时验证问题恰好化为图上的最大割。仅估计最坏损失、估计全部分支规则的收益差、精确判定是否过线，仅能逐点精查时，哪怕只有一条边也可分别需要 0、1、2 次查询。
 
 - **标注能否复用，取决于观察方式。** 在[八个选择位的共享出口试验](./06-shared-feedback.md#numbers)里，所有世界的误放上限为 5%，最佳改善达到 $1/64$ 时的遗漏上限也是 5%。看得见全部出口身份时，4,726 次标注足够。隐藏身份后，任何合格程序的整数硬预算至少为 20,941。若能主动指定并重访出口，最优费用又会改变。
+
+- **可选答案能改变最低通信费。** 公用加单独线路，要求各人交付若干个正确原位，并限制共同交付的位置。两人时固定选位总能达到最优。一个[三人例子](./07-choosing-answers.md#finite)中，固定选位最低收费 106,000，允许根据消息选位只需至多 105,666。这里计加权位数，未计建表费。
 
 [第二篇补论](./02a-erasure-and-rate.md#scope) 把“任意 $k$ 份完整恢复”放宽为允许少量或大量擦除。它区分单份最优、各层同时最优及渐近码率，给出[少于门槛的界](./02a-erasure-and-rate.md#below)、[有限块高层折线](./02a-erasure-and-rate.md#above)与[一个 12 位反例](./02a-erasure-and-rate.md#test)。[第二篇续论](./02b-joint-observations.md)接着给出[联合观察的有限误差界](./02b-joint-observations.md#change)、[单份用满时的最低费用](./02b-joint-observations.md#cost)和[高层渐近区域](./02b-joint-observations.md#curve)。用[五份各九位](./02b-joint-observations.md#example)的构造可以手算所有层，还能检查几个单独可行的数字能否共用一套编码。这里的数学主张按文中模型理解，不作优先权声明。
 
