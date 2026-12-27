@@ -24,10 +24,13 @@
 | 06 · [能认出多少后继，值得花多少次试验？](./06-shared-feedback.md) | 一次试验能帮助很多候选时，为了既安全又能发现改善，最少要花多少？ | [三种程序的匹配费用](./06-shared-feedback.md#result)、[直接构造](./06-shared-feedback.md#construct)、[必要费用](./06-shared-feedback.md#lower)、[重复定位](./06-shared-feedback.md#revisit)、[有限分离](./06-shared-feedback.md#numbers) |
 | 07 · [让接收者自己选答，能省下多少通信？](./07-choosing-answers.md) | 当交付的位置可以选择，但几人的结果要共同合格，事先固定位置会浪费多少信息？ | [列表与信息下界](./07-choosing-answers.md#list)、[严格分离](./07-choosing-answers.md#separation)、[组合判据](./07-choosing-answers.md#boundary)、[从零建表](./07-choosing-answers.md#verify) |
 | 08 · [找到一处改善、核证一整套改动、算出全部价值，各要付多少？](./08-discovery-and-certification.md) | 控制器可以多次偏离，还可以中途交还。一批试验怎样覆盖全部改动？ | [提前停止](./08-discovery-and-certification.md#early)、[按秩标注](./08-discovery-and-certification.md#sample)、[改进和回退](./08-discovery-and-certification.md#safety)、[四种最低费用](./08-discovery-and-certification.md#family)、[精确核对](./08-discovery-and-certification.md#compute) |
+| 09 · [知道每一组消息能恢复多少，还缺什么信息？](./09-labelled-recovery.md) | 给定带编号的联合恢复要求，能否用同一套消息实现？哪些单独读出能力已被强制留下？ | [有限精确判据](./09-labelled-recovery.md#criterion)、[共同构造](./09-labelled-recovery.md#construct)、[最低保证](./09-labelled-recovery.md#forced)、[渐近边界](./09-labelled-recovery.md#limit)、[伙伴信息与表示](./09-labelled-recovery.md#partner)、[复算](./09-labelled-recovery.md#verify) |
+| 10 · [只换两个开关，为什么至少要走十步？](./10-reconfiguration-and-repair.md) | 每一步都须保护指定关系，怎样证明最少步数？执行到中途，规则改了一项，还能保留多少工作？ | [四灯例](./10-reconfiguration-and-repair.md#example)、[最低费用](./10-reconfiguration-and-repair.md#gate)、[中途接续](./10-reconfiguration-and-repair.md#cost)、[素数窗口](./10-reconfiguration-and-repair.md#window)、[修复](./10-reconfiguration-and-repair.md#repair)、[复算](./10-reconfiguration-and-repair.md#verify) |
+| 11 · [从一份恢复表到最低费用，还要问多少次？](./11-observation-and-prices.md) | 同一份记录可以隐藏不同的执行代价。怎样用询价或带噪观察把它们分开？ | [承诺顺序](./11-observation-and-prices.md#completion)、[硬门槛询价](./11-observation-and-prices.md#quotes)、[格距](./11-observation-and-prices.md#grid)、[带噪检验](./11-observation-and-prices.md#tests)、[切分秩反例](./11-observation-and-prices.md#rank)、[复算](./11-observation-and-prices.md#verify) |
 
-以上八篇、[第二篇补论　收到几份消息，能确定多少原文？](./02a-erasure-and-rate.md) 和[第二篇续论　合在一起，能多排除多少可能？](./02b-joint-observations.md)都含可独立执行的 Python 3.10+ 标准库代码和预期输出。按文中顺序运行完整代码块，保留断言。第 2 篇的构造器区分已证不可能、已找到编码与当前未决三种情况。
+以上十一篇、[第二篇补论　收到几份消息，能确定多少原文？](./02a-erasure-and-rate.md) 和[第二篇续论　合在一起，能多排除多少可能？](./02b-joint-observations.md)都含可独立执行的 Python 3.10+ 标准库代码和预期输出。按文中顺序运行完整代码块，保留断言。第 2 篇的构造器区分已证不可能、已找到编码与当前未决三种情况。
 
-### 十条目前可以用的结论
+### 十三条目前可以用的结论
 
 - **顺序会改变代价。** 三道门各禁一个按钮，提示消失后才点名。最终只留两位，整段看完再压缩的最低平均回查率为 $14/81$。若每一步都只能留两位，最低是 $15/81$。中途允许五个状态即可恢复前一结果。这里要求每次都答对，按 27 种配置与三种点名等权计费。
 - **单独使用有一道门槛。** 将独立公平比特编成 $m$ 份固定长度的确定摘要，要求任意 $k$ 份无错恢复原文，不另要求更小组完整恢复，$m>k\ge2$。若总位率要趋近 $m/k$，各份能同时保证的平均单独读出比例至多为 $1/m$，且能达到。即使各份自己选择读哪些位置，超过这条线也要付出正的一阶额外费用。
@@ -47,6 +50,12 @@
 
 - **回退时机能改变核证费的阶。** [同一份两次改动的任务](./08-discovery-and-certification.md#family)有 $r$ 个专用分支，各需读一行，共同部分长 $r^2$。固定精度与置信水平，找一份合格改善、同时估准所有增益、同时估准所有绝对价值，最低费用分别为 $\Theta(r)$、$\Theta(r\ln r)$、$\Theta(r^2)$。若须取得门槛的四分之三且任意交还都无损，把交还决定从看到分支前移到看到分支后，最低费用从 $\Theta(r)$ 变成 $\Theta(r\ln r)$。
 
+- **哪些消息一起到达，不能随便平均。** [四份消息的例子](./09-labelled-recovery.md#four)中，每份位率为 $(1-d)/2$，任意两份擦除比例至多为 $d$。只丢第一份时仍擦除 $d$，只丢其他任何一份都能完整恢复。仅要求各类受影响位置的比例非负，会得到 $d\le 1/4$。再计入第一份消息必须承载的信息，确切上限为 $1/5$，五位原文就能实现。
+
+- **只改一个可用资源，最短路就可能改变。** [四盏灯的例子](./10-reconfiguration-and-repair.md#example)里，要把 5 换成 31，同时保持一盏灯熄灭、三盏灯点亮。使用列明的 20 个素数，至少需要 10 步。加一个可以暂时开启的 61 只要 4 步。若 61 在起终点都开着，只需 2 步。
+
+- **所有统一报价相同，硬性要求仍能把方案分开。** [两套保护系统](./11-observation-and-prices.md#prices)无论怎样调整统一单价与漏保罚款的比例，最低总报价都相同。但在 500 个位置中至少保护 486 个，一套最少要走 14 步，另一套只需 10 步。若能给不同资源分别定价，[定理 3](./11-observation-and-prices.md#quotes)给出恢复整个可行集合族的精确最坏询价次数。
+
 [第二篇补论](./02a-erasure-and-rate.md#scope) 把“任意 $k$ 份完整恢复”放宽为允许少量或大量擦除。它区分单份最优、各层同时最优及渐近码率，给出[少于门槛的界](./02a-erasure-and-rate.md#below)、[有限块高层折线](./02a-erasure-and-rate.md#above)与[一个 12 位反例](./02a-erasure-and-rate.md#test)。[第二篇续论](./02b-joint-observations.md)接着给出[联合观察的有限误差界](./02b-joint-observations.md#change)、[单份用满时的最低费用](./02b-joint-observations.md#cost)和[高层渐近区域](./02b-joint-observations.md#curve)。用[五份各九位](./02b-joint-observations.md#example)的构造可以手算所有层，还能检查几个单独可行的数字能否共用一套编码。这里的数学主张按文中模型理解，不作优先权声明。
 
 [第一篇 v0.2 勘误](./01-memory-and-recall.md#sec4) 修正了对相关线索的判断。单条线索分布不变，改变它们的联合分布，可以使最佳平均回查费上升或下降。原有的记忆下界和三门数表不变。
@@ -63,6 +72,8 @@
 | 多份摘要与交付组合 | 满足各个局部目标是否还要保留额外结构？ | 各组最优方案未必来自同一套编码 |
 | 真实操作与核证 | 一份数学构造在具体接口上要支付哪些费用？ | 记忆位、传输位、回查次数、建表与验证应分项计价 |
 
+第 9 至 11 篇可以连起来读。[第九篇](./09-labelled-recovery.md#criterion)从恢复要求反推，翻转原文一位时可能改变哪些消息。[第十篇](./10-reconfiguration-and-repair.md#gate)把一次转换中无法绕过的中间状态化成集合覆盖问题。[第十一篇](./11-observation-and-prices.md#bridge)把受影响的消息编号用作保护关系，分别计算识别、定价和执行的代价。这个构造需要明确的开关规则，不能直接当作重写原始编码的通信费用。
+
 研究起点包括 [Arithmetic Tensor Geometry](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L234) 和 [soyo174 的博弈决策系列](https://github.com/soyo174/tensor-geometry-game-search/tree/87e9afacd85de7fd0d14d099dfdf4d1445f60fba)。前者涉及几何位置、张量与算术近似，后者研究从博弈规则到合格策略的结构。各研究稿分别给出自己的假设、证明和来源。它们的编码结论有独立的组合与信息论证明，不以张量谱直接代替程序代价。
 
 ## 下一步
@@ -70,5 +81,6 @@
 1. **相关约束下的差值。** 两个方案共用的后继受参数、守恒关系或承诺约束时，最小证书怎样变化？能否连发现、算术和核证都省下来？
 2. **从恢复原文到完成任务。** 已有单源、全部输入已到齐时的转换定理。若输入分散、交付有期限，怎样在保留全部承诺的前提下，减少预计算和状态更新的开销？
 3. **找到、验证和改进。** 只能从起点取样时，定位可复用的观测也要付费。若还要求保留指定比例的改善、保住未来每种允许的承诺，何时值得重访，何时可以安全删除一份方案？
+4. **从共同实现到真实操作。** 消息允许渐近趋零的额外位率时，哪些带编号的联合要求仍然无法实现？若一次观察可同时检验多个资源，或每次只能收到有限精度的报价，识别可行方案又要多大代价？
 
 每一篇都区分数学证明、有限枚举与开放问题。数值核对只能证明所列算例。这里不把信息界换算成未经实测的游戏胜率、模型性能或硬件提速。
