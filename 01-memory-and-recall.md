@@ -2,7 +2,7 @@
 
 **卷一　博弈值、表示与信息复杂度　·　01–09 正册**
 
-[研究目录](./README.md) · [01　博弈值与协调率](#vol1-01) · [02　记忆与回查](#vol1-02) · [03　在线状态](#vol1-03) · [04　前缀冲突](#vol1-04) · [05　外部费用](#vol1-05) · [06　共享预算](#vol1-06) · [07　择一交付](#vol1-07) · [08　付费观察](#vol1-08) · [09　共享读取](#vol1-09) · [10　记忆率计算](./01-memory-and-recall-continued.md#vol1-10) · [11　查询权限](./01-memory-and-recall-continued.md#vol1-11) · [12　集中记忆](./01-memory-and-recall-continued.md#vol1-12) · [13　张量与通信](./01-memory-and-recall-continued.md#vol1-13) · [14　平面询价](./01-memory-and-recall-continued.md#vol1-14) · [15　共享中继](./01-memory-and-recall-continued.md#vol1-15) · [16　逐坐标误判](./01-memory-and-recall-continued.md#vol1-16) · [17　多尺度询价](./01-memory-and-recall-continued.md#vol1-17) · [18　共同答案](./01-memory-and-recall-continued.md#vol1-18) · [19　近最优编码](./01-memory-and-recall-continued.md#vol1-19) · [20　批量观察](./01-memory-and-recall-continued.md#vol1-20) · [21　部分同答](./01-memory-and-recall-continued.md#vol1-21) · [22　随机位与报告率](./01-memory-and-recall-continued.md#vol1-22) · [23　私人线索](./01-memory-and-recall-continued.md#vol1-23) · [24　同参数替换](./01-memory-and-recall-continued.md#vol1-24) · [25　七边形强幂](./01-memory-and-recall-continued.md#vol1-25) · [26　平衡取整](./01-memory-and-recall-continued.md#vol1-26) · [原研究稿 01 与勘误](#legacy-01)
+[研究目录](./README.md) · [01　博弈值与协调率](#vol1-01) · [02　记忆与回查](#vol1-02) · [03　在线状态](#vol1-03) · [04　前缀冲突](#vol1-04) · [05　外部费用](#vol1-05) · [06　共享预算](#vol1-06) · [07　择一交付](#vol1-07) · [08　付费观察](#vol1-08) · [09　共享读取](#vol1-09) · [10　记忆率计算](./01-memory-and-recall-continued.md#vol1-10) · [11　查询权限](./01-memory-and-recall-continued.md#vol1-11) · [12　集中记忆](./01-memory-and-recall-continued.md#vol1-12) · [13　张量与通信](./01-memory-and-recall-continued.md#vol1-13) · [14　平面询价](./01-memory-and-recall-continued.md#vol1-14) · [15　共享中继](./01-memory-and-recall-continued.md#vol1-15) · [16　逐坐标误判](./01-memory-and-recall-continued.md#vol1-16) · [17　多尺度询价](./01-memory-and-recall-continued.md#vol1-17) · [18　共同答案](./01-memory-and-recall-continued.md#vol1-18) · [19　近最优编码](./01-memory-and-recall-continued.md#vol1-19) · [20　批量观察](./01-memory-and-recall-continued.md#vol1-20) · [21　部分同答](./01-memory-and-recall-continued.md#vol1-21) · [22　随机位与报告率](./01-memory-and-recall-continued.md#vol1-22) · [23　私人线索](./01-memory-and-recall-continued.md#vol1-23) · [24　同参数替换](./01-memory-and-recall-continued.md#vol1-24) · [25　七边形强幂](./01-memory-and-recall-continued.md#vol1-25) · [26　平衡取整](./01-memory-and-recall-continued.md#vol1-26) · [27　局部一致性](./01-memory-and-recall-continued.md#vol1-27) · [28　五行障碍](./01-memory-and-recall-continued.md#vol1-28) · [29　完整费用等价](./01-memory-and-recall-continued.md#vol1-29) · [原研究稿 01 与勘误](#legacy-01)
 
 三枚按钮中恰有一枚会触发陷阱。面对已经选定的陷阱，玩家可以私下抽签。若要保证每次都过关，知情者可以先送来一条提示。我们依次改变提示的使用规则，追踪同一个数 $`v=2/3`$ 如何决定长期所需的信息量，以及它在有限长度下遗漏了什么。
 
@@ -34,8 +34,11 @@
 | 24 | 允许伙伴换图，只保留独立数和 Lovász 数 | 整数重数表与顶点传递图上的双界 |
 | 25 | 固定七边形强幂作为参照 | 同参数替换与真实组合的有限差距及渐近界 |
 | 26 | 还须通过多项乘积检验 | 平衡取整与一份伙伴的共同保证 |
+| 27 | 指定真实右图，检验交叠的局部选择 | 无放回分配、联合拼接与指数双界 |
+| 28 | 左右各取两份七边形，增加同时检验的行数 | 四行仍可容纳 120 点，五行排除全部 120 点表 |
+| 29 | 只比较整局最低提示数或取整位费 | 两种费用的全伙伴比较判据和最短追加表示 |
 
-卷内编号与原研究稿编号分列。第 10–26 篇收入[卷一续册](./01-memory-and-recall-continued.md)。正册文末保留[原研究稿 01 全文](#legacy-01)及两段可直接运行的复算程序。全卷 $`\log`$ 以 2 为底，$`\ln`$ 为自然对数。
+卷内编号与原研究稿编号分列。第 10–29 篇收入[卷一续册](./01-memory-and-recall-continued.md)。正册文末保留[原研究稿 01 全文](#legacy-01)及两段可直接运行的复算程序。全卷 $`\log`$ 以 2 为底，$`\ln`$ 为自然对数。
 
 <a id="vol1-01"></a>
 
