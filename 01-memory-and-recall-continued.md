@@ -1,8 +1,8 @@
 # 不完全信息下的决策复杂度理论
 
-**卷一　博弈值、表示与信息复杂度　·　10–39 续册**
+**卷一　博弈值、表示与信息复杂度　·　10–43 续册**
 
-[研究目录](./README.md) · [卷一正册（01–09）](./01-memory-and-recall.md) · [10　记忆率计算](#vol1-10) · [11　查询权限](#vol1-11) · [12　集中记忆](#vol1-12) · [13　张量与通信](#vol1-13) · [14　平面询价](#vol1-14) · [15　共享中继](#vol1-15) · [16　逐坐标误判](#vol1-16) · [17　多尺度询价](#vol1-17) · [18　共同答案](#vol1-18) · [19　近最优编码](#vol1-19) · [20　批量观察](#vol1-20) · [21　部分同答](#vol1-21) · [22　随机位与报告率](#vol1-22) · [23　私人线索](#vol1-23) · [24　同参数替换](#vol1-24) · [25　七边形强幂](#vol1-25) · [26　平衡取整](#vol1-26) · [27　局部一致性](#vol1-27) · [28　五行障碍](#vol1-28) · [29　完整费用等价](#vol1-29) · [30　组合增益](#vol1-30) · [31　指数分离](#vol1-31) · [32　截面延拓](#vol1-32) · [33　仿射替换](#vol1-33) · [34　缺口消耗](#vol1-34) · [35　秩检验](#vol1-35) · [36　截面延拓](#vol1-36) · [37　混合奇圈](#vol1-37) · [38　极小增广](#vol1-38) · [39　条件覆盖](#vol1-39)
+[研究目录](./README.md) · [卷一正册（01–09）](./01-memory-and-recall.md) · [10　记忆率计算](#vol1-10) · [11　查询权限](#vol1-11) · [12　集中记忆](#vol1-12) · [13　张量与通信](#vol1-13) · [14　平面询价](#vol1-14) · [15　共享中继](#vol1-15) · [16　逐坐标误判](#vol1-16) · [17　多尺度询价](#vol1-17) · [18　共同答案](#vol1-18) · [19　近最优编码](#vol1-19) · [20　批量观察](#vol1-20) · [21　部分同答](#vol1-21) · [22　随机位与报告率](#vol1-22) · [23　私人线索](#vol1-23) · [24　同参数替换](#vol1-24) · [25　七边形强幂](#vol1-25) · [26　平衡取整](#vol1-26) · [27　局部一致性](#vol1-27) · [28　五行障碍](#vol1-28) · [29　完整费用等价](#vol1-29) · [30　组合增益](#vol1-30) · [31　指数分离](#vol1-31) · [32　截面延拓](#vol1-32) · [33　仿射替换](#vol1-33) · [34　缺口消耗](#vol1-34) · [35　秩检验](#vol1-35) · [36　截面延拓](#vol1-36) · [37　混合奇圈](#vol1-37) · [38　极小增广](#vol1-38) · [39　条件覆盖](#vol1-39) · [40　相邻特殊带](#vol1-40) · [41　多重覆盖](#vol1-41) · [42　连续三层](#vol1-42) · [43　伙伴分离](#vol1-43)
 
 全卷 $`\log`$ 以 2 为底，$`\ln`$ 为自然对数。
 
@@ -6631,3 +6631,986 @@ three 161
 **与公开界的关系。** 截至 2027 年 1 月 1 日，这里使用 [O’Neill 等 2026 年 11 月 24 日稿](https://charlesponeill.com/maths-releases/seven-cycle-five/seven-cycle-five.pdf)的四次幂 112 上界及 [Polak 与 Schrijver 的附录](https://arxiv.org/pdf/1808.07438#page=4)的五次幂 367 点构造。前者作为引文使用，后者复验了具体点集。一般块长的容量比较另见[公开汇总及其核验标记](https://teorth.github.io/optimizationproblems/constants/9a.html)。本篇没有得到 368 点码。第 34 至 39 篇分别限制了累计增益、可用的比较证书和两种实际码的延拓，七边形香农容量仍未确定。
 
 [回到卷一 38](#vol1-38) · [研究目录](./README.md)
+
+<a id="vol1-40"></a>
+
+## 40　混合奇圈的延拓与相邻特殊带的交数
+
+**摘要**　裁判在每个坐标给接收者一条含真值的七圈边作为私人线索，仍要求零错误恢复。若同一条提示能容纳 112 个四维输入，在没有 33 点带的轴上，两条相邻的特殊带交数只能是 19、20、22、23。限制来自两端必须共同给最后一条带留下足够多的位置。
+
+### 40.1　余下三层的同一份选择
+
+沿[第 37 篇](#vol1-37)，令 X = C₇<sup>⊠3</sup>，α(X) = 33。层号模七。每层投影独立，相邻层投影不交且并集独立。记 f(A) 为删去 A 的闭邻域后的三维位置。于是 f 反序，f² 保序，A ⊆ f²(A)。本篇 f 只作用于点集。
+
+**命题 103　连续四层的两种延拓。** 固定依次相邻的四层 A、B、D、E，令 P = f(A)，Q = f(E)。记四层的总点数为 h。由定理 97 和 37.4，
+
+> h + α(P ∩ Q) ≤ 77。
+
+确实，公共区中的任何独立集都可作第五层合成一个五圈。这是已有混合奇圈上界的直接推论。若四层均为 16 点，公共区至多容纳 13 点。必须使用闭邻域。例如取独立集 H = {0,2,4}³，p ∈ H，四层交替取 H ∖ {p} 和 {p}。误用开邻域将允许 H 整体补入，得到错误的 81。
+
+在原来的七圈中，沿另一条路从 A 到 E 要补三层 S、M、T。它们可取的最大总数为
+
+> max<sub>M 独立</sub> ( |M| + α(P ∩ f(M)) + α(Q ∩ f(M)) )。
+
+固定 M 后两端互不相邻，故两个最大值可以同时达到。指定层高时，须有同一个满足中间层高度的 M 让两端容量都够。只求总数时可删去中层位于 P ∪ Q 的所有副本，因为可把每个这样的已选点移往允许它的端层。该点原先就避开了两端和其余中层点。两端对公共位置的副本则必须分开保留。这项移动不保证维持层高。
+
+### 40.2　最后一条带的反向排除
+
+按循环次序写七层为 S、A、B、D、T、L、H。现在固定前五层，记 m = |L|+|H|，R = f(S) ∪ f(T)，K = f(R)。余带可补齐当且仅当 R 中存在同一份 m 点独立集 Z 满足
+
+> |Z ∩ f(T)| ≥ |L|，　|Z ∩ f(S)| ≥ |H|。
+
+先放只能属于一侧的点，再用两侧均可放的点补齐即可。K 中的任一独立集能和 Z 一起放进 X，因此
+
+> α(K) ≤ 33−m，　K = f²(S) ∩ f²(T)。
+
+特别地，若 m ≥ 32，K 不能有两个互不混淆的点。又若 U = A ∪ B 和 V = B ∪ D 都有 32 点，且原码有 112 点，那么
+
+> |S ∖ f(D)| ≥ 3，　|T ∖ f(A)| ≥ 3。
+
+删去 A、B，再从 S 去掉与 D 重合或混淆的点就得到五圈码，故须至少再去掉三点。另一侧同理。B 中各点都避开 A、D，因而 |S ∩ B| ≤ |S|−3，T 同理。
+
+**定理 104　相邻特殊带的交叠限制。** 假设原码有 112 点，U、V 均为 37.5 的特殊带，即投影各有 32 点，三轴层形各为 (5,5,5,5,4,4,4) 的循环移位。
+
+- 若 S、A、B、D、T 各有 16 点，则 |U ∩ V| ∈ {19,20,22,23}。
+- 若 |B| = 15，|S|、|T| 均至少 15 且 m ≥ 32，则 |U ∩ V| ∈ {18,19,20,22,23}。
+
+无满带轴上七条带总数为 224，各至多 32，故全部恰是 32，逐层解相邻和得每层都是 16。此时第一项适用。若只有一条 33 点带，则还有一条 31 点带，其余为 32，须逐位置核对两项前提。这里没有把普通 32 点带当成特殊带。
+
+**证明。** 令 I = U ∩ V，k = |I|，b = |B|。两带由推论 98 不可能相同。必有 k ≥ b。所有拆分由在 I 中取 k−b 个点作 J 给出，
+
+> B = I ∖ J，　A = (U ∖ V) ∪ J，　D = (V ∖ U) ∪ J。
+
+按下段目录，k ≥ 15 时只有 15、16、17、18、19、20、22、23 八种交数。只需对两项分别排除 k = b,b+1,b+2。
+
+第一项 m = 32。第二项 m = 63−|S|−|T|，故两端都是 15，或一端是 16、另一端是 15。后一情形可先从 16 点一侧去掉一点，同时保住三个必须冲突的位置。这样 K 只会缩小。于是在两项中都先枚举两端各 b 点，按 B ∩ f²(S) 和 B ∩ f²(T) 分组。两组标记交在两点以上即可排除，否则重取各组内的真实端层逐对检查 K。
+
+第一项无剩余。第二项仅 k = 16 还剩四对。四对的 K 各有三点，故 m = 33 不成立。且 f(A) ∩ f(S)、f(D) ∩ f(T) 均空，均无法补回第十六点。这也排除 m = 32。剩余交数仅为必要条件。
+
+### 40.3　归一目录和补层证书
+
+先取 32.2 从开头到首次出现 H=defaultdict(list) 之前的代码，保留调用 search 的一行。再接 37.5 的程序从开头到定义 cases 之前，最后接本段。首行承接前缀输出。恢复全部 27440 条具名特殊带，先将第一带化到三个代表。对带对只能共同做同一坐标变换，另可交换两带。第二行列交数、第一带归一后的有序对数、继续归并后的类数。
+
+comps 将候选分成若干团，枚举最后一团取哪一点或完全跳过。团数不足时停止。sparse 用逐点的位表找出没有重复命中两次的另一侧标记。最后六行列 b、k 及六个计数，依次为拆分数、单侧分组数之和、合格组对数、逐一取回的端层对数、完整 K 中没有独立点对的数量、未排除数。最后两列须区分，特别是 K 只检查一个指定起点不足以复原倒数第二列。
+
+~~~python
+def shift_mask(t,d):
+    return bits(at(*(x+y for x,y in zip(xyz[i],d)))
+                for i in elems(t))
+
+def actions():
+    for p in permutations(range(3)):
+        for r in product((1,-1),repeat=3):
+            yield [at(*(x[i] if k==1 else 3-x[i]
+                        for i,k in zip(p,r))) for x in xyz]
+
+def pair_reps():
+    actions0=list(actions())
+    start={shift_mask(v,d):d
+           for v in Z for d in product(R,repeat=3)}
+    assert len(start)==27440 and set(start)==set(V)
+    todo={(u,v) for u in rep for v in V
+          if u!=v and (u&v).bit_count()>=15}
+    while todo:
+        u,v=min(todo)
+        orbit=set()
+        for a,b in ((u,v),(v,u)):
+            d=tuple(-x for x in start[a])
+            a,b=shift_mask(a,d),shift_mask(b,d)
+            for p in actions0:
+                c=bits(p[j] for j in elems(a))
+                if c in rep:
+                    orbit.add((c,bits(p[j] for j in elems(b))))
+        assert (u,v) in orbit and orbit<=todo
+        todo-=orbit
+        yield u,v,len(orbit)
+
+all3=(1<<343)-1
+far_mask={1<<i:~g for i,g in enumerate(G)}
+
+planes=[(d,bits(i for i in range(343) if i//d%7==0))
+        for d in (1,7,49)]
+masks=[(d,L,L<<(6*d)) for d,L in planes]
+
+def fr(m):
+    for d,L,H in masks:
+        m|=(((m&~H)<<d)|((m&H)>>(6*d))
+            |((m&~L)>>d)|((m&L)<<(6*d)))
+    return all3^m
+
+for i in range(343):
+    assert fr(1<<i)==all3^G[i]
+
+@lru_cache(14000)
+def comps(M,k):
+    # 返回所有独立 k 子集 w 及其 f(w)
+    if not k:
+        return ((0,all3),)
+    if M.bit_count()<k:
+        return ()
+    S=M
+    n=0
+    while S:
+        n+=1
+        t=S
+        g=0
+        while t:
+            b=t&-t
+            S-=b
+            g|=b
+            t&=S&~far_mask[b]
+    if n<k:
+        return ()
+    result=[]
+    T=g
+    while T:
+        b=T&-T
+        T-=b
+        for w,u in comps(M&far_mask[b],k-1):
+            result.append((b|w,u&far_mask[b]))
+    if n>k:
+        result.extend(comps(M&~g,k))
+    return tuple(result)
+
+def sparse(X,Y):
+    inv=[0]*343
+    for j,t in enumerate(Y):
+        for i in elems(t):
+            inv[i]|=1<<j
+    fullY=(1<<len(Y))-1
+    for s in X:
+        one=two=0
+        for i in elems(s):
+            two|=one&inv[i]
+            one|=inv[i]
+        cand=fullY^two
+        if cand:
+            yield s,cand
+
+def verify_pair(u,v,h):
+    I=u&v
+    P0=free(u&~v)
+    Q0=free(v&~u)
+    count=Counter()
+    for x in combinations(elems(I),I.bit_count()-h):
+        J=bits(x)
+        B=I^J
+        P=P0&free(J)
+        Q=Q0&free(J)
+
+        def side(p,q):
+            out=defaultdict(list)
+            if (p&~q).bit_count()<3:
+                return out
+            for s,F in comps(p,h):
+                if ((s&~q).bit_count()>=3
+                    and (s&B).bit_count()<=h-3):
+                    out[B&fr(F)].append(F)
+            return out
+
+        X0=side(P,Q)
+        Y0=side(Q,P)
+        count[0]+=1
+        count[1]+=len(X0)+len(Y0)
+        keys=list(Y0)
+
+        for sig,m in sparse(X0,Y0):
+            for j in elems(m):
+                count[2]+=1
+                for f,g in product(X0[sig],Y0[keys[j]]):
+                    count[3]+=1
+                    K=fr(f|g)
+                    if any(K&~G[i] for i in elems(K)):
+                        continue
+                    count[4]+=1
+                    if h==15:assert K.bit_count()==3
+                    if h==16:
+                        count[5]+=1
+                    else:
+                        if not K or (P&f) or (Q&g):
+                            count[5]+=1
+    return count
+
+cases=list(pair_reps())
+print([(k,sum(w for a,b,w in cases if (a&b).bit_count()==k),
+        sum(1 for a,b,w in cases if (a&b).bit_count()==k))
+       for k in sorted({(a&b).bit_count() for a,b,w in cases})])
+for h in (15,16):
+    for k in range(h,h+3):
+        c=Counter()
+        for u,v,w in cases:
+            if (u&v).bit_count()==k:
+                c.update(verify_pair(u,v,h))
+        print(h,k,[c[j] for j in range(6)])
+        assert c[5]==0
+~~~
+
+~~~text
+80 3
+[(15, 23, 6), (16, 30, 11), (17, 2, 1), (18, 9, 3), (19, 7, 3), (20, 11, 4), (22, 3, 1), (23, 4, 1)]
+15 15 [6, 3851, 0, 0, 0, 0]
+15 16 [176, 121166, 6885, 85351, 4, 0]
+15 17 [136, 10806, 0, 0, 0, 0]
+16 16 [11, 12029, 430, 3941, 0, 0]
+16 17 [17, 1995, 0, 0, 0, 0]
+16 18 [459, 175099, 1897, 24609, 0, 0]
+~~~
+
+以上只排除了具有指定局部结构的候选。其他交数以及不含这类相邻带的分支仍然开放。
+
+<a id="vol1-41"></a>
+
+## 41　四层区域的独立数与多重团覆盖的整数阶梯
+
+**摘要**　裁判允许改写五位输入中的一个坐标所指定的四层，同时放开 25 个分散的旧点。在不含循环连续三层的 70 个具名区域内，一条零错误提示仍至多容纳 367 个输入。60 个区域对每个整数 b ≥ 2 都能用恰好 367b 个团覆盖每点至少 b 次。其余 10 个区域连分数覆盖也要多付严格正的代价。这个差别会改变与外部任务组合的结果。
+
+### 41.1　从一张表到多重覆盖
+
+沿[第 39 篇](#vol1-39)的私人线索和零错误恢复规则。五位输入的混淆图为 G = C₇<sup>⊠5</sup>。R 是 [Polak 与 Schrijver 的 367 点码](https://arxiv.org/pdf/1808.07438#page=4)。按第 33 篇删去 25 个指定点得 F。在第 j 轴选层集 T，必须保留 F 中该轴不在 T 的点 F₀。允许域 W(j,T) 是 F₀ 连同它的闭邻域以外的全部点，以下用同一符号表示诱导图。F₀ 各点孤立，故最大独立集自动包含它们。
+
+记 q<sub>b</sub>(W) 为使每点至少被盖 b 次所需的最少团数，同一个团允许重复。分数团覆盖数 f(W) 允许团取非负实权，每点总权至少为一，求总权的最小值。把多重覆盖的重数除以 b 即得分数覆盖。每个团至多遇到独立集的一点，故
+
+> 367 ≤ α(W) ≤ f(W) ≤ q<sub>b</sub>(W)/b。
+
+**定理 105　四层的分类与重复覆盖。** 若 T 不含模七连续三层，则 α(W) = 367。大小 0 至 4 的轴、层集组合依次有 5、35、105、140、70 个。按 39.1 的变换化到第零轴后，四层分类如下。最后一列给出已经证明的范围。
+
+| 代表 | 具名组合数 | 区域大小 | 多重覆盖 |
+|---|---:|---:|---|
+| 0134 | 5 | 2250 | b ≥ 2 时恰为 367b |
+| 0135 | 10 | 2466 | 同上 |
+| 0145 | 10 | 2268 | 同上 |
+| 0235 | 10 | 2366 | 同上 |
+| 0236 | 10 | 2114 | 同上 |
+| 0245 | 10 | 2427 | 367.1534 ≤ f ≤ 367.18903 |
+| 1256 | 10 | 1974 | b ≥ 1 时恰为 367b |
+| 1356 | 5 | 2212 | b ≥ 2 时恰为 367b |
+
+在定理 102 的 10 个双层、30 个三层特殊区域内，
+
+> q₁ = 368，　q<sub>b</sub> = 367b　对所有整数 b ≥ 2。
+
+例如第二份覆盖与第一份联合安排，合计 734 个团就够。复制最好的单张覆盖要 736 个团。
+
+**证明。** 每个连续三层窗口内至多取两层。七个窗口相加得 3|T| ≤ 14。以 (2,0,2,0,2) 为中心，循环左移 j 位并把移到末尾的坐标取负，保留 F，且把层号变成 u+2(j mod 2)。再允许整体反号，层号变成 4−u。因 W 只由必留点确定，归并不要求变换保持整个 R。
+
+下段核定每个较小集合都能扩到表中某个四层代表或其反射。特殊双层、三层都能扩到 0245 型以外的代表。将大域的覆盖限制到小域即可，计数下界由同一个 R 保证。单盖下界和 1256 的单盖取等沿用定理 102。
+
+除 0245 外，分别构造二重、三重的取等表。偶数用二重表相加，奇数从三重表起加二重表。只用其中某一个重数无法这样推到全部 b ≥ 2。0245 的上界由 41.3 核实，下取整即得 α = 367。分数下界由 43.2 的整数打包独立给出。
+
+**直接后果。** 对任意 368 点码 C，F ∖ C 在每一轴的投影都含循环连续三层。各轴的见证可以来自不同点。若某一轴没有这三层，取其投影为 T，C 就落在已排除的 W 中。此处额外放开全部 25 点，限制与[其余层整体固定的公开讨论](https://einsteinarena.com/problems/shannon-capacity-c7-5/threads/262)有别。
+
+### 41.2　恢复具名区域与方向表
+
+程序用 CPython 3.11，开启断言。标准输入沿用第 33 篇所用的[固定点表](https://raw.githubusercontent.com/nathanielitty/lower-bounds-for-shannon-capacity/f839cae71ad33e6fa6e4195f01518e11f497ce07/c7/R367.txt)，每行五个以空格分隔的整数。41.3 也从这里的公共部分开始运行。第 42 篇的程序各自接本段从开头到定义 triple 之前的公共部分。第 43 篇在同一公共部分后接 41.3。
+
+每个团都装得进某个平移盒 o+{0,1}⁵，因为各坐标投影至多是相邻两值。扫描全部 16807 个盒，登记每点与哪些核心层冲突。对每个普通代表，按可动旧点的字典序，前两行给二重表，随后三行给三重表。字符取三十二进制，五个二进制位从高到低指定盒原点相对旧点应减去的量。孤立的固定点另用单点团。表由调整方向得到，验证只需读表和逐点累加。
+
+~~~python
+from itertools import product,combinations
+from collections import Counter,defaultdict
+from hashlib import sha256
+R=sorted(tuple(map(int, input().split())) for i in range(367))
+assert sha256(' '.join(''.join(str(y) for y in x) for x in R).encode()).hexdigest()=='d520ab2a9b74b927b00d1ca851a20c5f7ed8194dba42cb74486e1be016a7069a'
+E={3,29,32,43,60,84,127,144,159,187,189,212,223,230,251,284,287,289,292,315,324,349,352,353,354}
+F={x for i,x in enumerate(R) if i not in E}
+words=list(product(range(7),repeat=5))
+bits=list(product(range(2),repeat=5))
+def walk(x,t):
+    return tuple((a+b)%7 for a,b in zip(x,t))
+def cube(x):
+    return tuple(walk(x,d) for d in bits)
+def origins(x):
+    return tuple(tuple((a-b)%7 for a,b in zip(x,d)) for d in bits)
+flags={x:[0]*5 for x in words}
+blk={x:cube(x) for x in words}
+rset=set(R)
+assert len(F)==342 and all(len(rset.intersection(h))<=1 for h in blk.values())
+for h in blk.values():
+    for r in F.intersection(h):
+        for j,k in enumerate(r):
+            for y in h:
+                flags[y][j]|=1<<k
+def asmask(s):
+    return sum(1<<int(c) for c in s)
+def region(s,j=0):
+    mask=asmask(s)
+    return F|{x for x in words if flags[x][j]&~mask==0}
+def rotate(x,j,m):
+    w=[(a-b)*(-1 if m else 1) for a,b in zip(x,(2,0,2,0,2))]
+    return tuple((a+b)%7 for a,b in zip(w[j:]+[-z for z in w[:j]],(2,0,2,0,2)))
+def ref(s):
+    return ''.join(sorted(str((4-int(c))%7) for c in s))
+def norm(s,j):
+    return ''.join(sorted(str((int(i)+2*(j%2))%7) for i in s))
+def mobile(s):
+    return [r for r in R if r not in F or str(r[0]) in s]
+def triple(s):
+    a=asmask(s)
+    return any(((a*129)>>i)&7==7 for i in range(7))
+
+labels='0134 0135 0145 0235 0236 0245 1256 1356'.split()
+mult=Counter()
+size=Counter()
+special=Counter()
+for j in range(5):
+    for m in [0,1]:
+        assert {rotate(x,j,m) for x in F}==F
+    for i in range(8):
+        for u in combinations('0123456',i):
+            if triple(u):continue
+            v=norm(u,j)
+            size[i]+=1
+            fam={s for s in labels if set(v)<=set(s) or set(ref(v))<=set(s)}
+            assert fam and i<=4
+            if i==4:
+                s,=fam
+                assert {rotate(x,j,v!=s) for x in region(u,j)}==region(s)
+                mult[s]+=1
+            if i in (2,3) and ('0' in v and '6' in v or '4' in v and '5' in v):
+                assert fam-{'0245'}
+                special[i]+=1
+print(sorted(size.items()),sorted(special.items()))
+print([mult[s] for s in labels])
+
+dirs=iter("""9v999d999009b99100g07190agiibg88380o808a9891990909990b34fk4e244le44eee3262306622266625elb95df5eef3ed4f4eaefn1798g99adr890955drh19017ii5954hsogoo019to9go0t9q90ibctg4lkgkojmkmlgimfmm0lm2mmmmimmaj5adqbialaecmumidekkmmkjms7go517167
+qvbcar99bqb9bbbq11ilhj9tfllrll9dlp8ppbdhsabqqqqbdbbq9iaekmeetevnfmemkeemeln2mmv7nvf73mepjkddifffmatvvvevmnvrovrovrbtrtlcttrpvthhhllhimkadirsoppo8ottpapttttrtvpqgtnfmvnmvunmvullpuvmmnumpvvnnvntmiuvtfuvsffduvvluskmmmkvvtnorl1vhf9
+0b099c959008b29000907190301i9g20380o008391810009989000355e4425553444ee22423065277226224hj955f5eed3ec4f4ea5fn170o19089q9909409b909917iic6d4hsogg0019bo9hb989qq9cb8oh4klgjljmkmkgihkii0kl2mimimnieida5ragakaecmkkidekkkkkjjf7ar517167
+9t9car99b9b9b99101glh3918khlbgb8888pp0fa989q99q9d9b99b6efkeesek544emkejm6532764mm66f3mamjj5chfeff3fd5mmmaekr17qqgg9idt9cgr5phlhhal49ilkahqqsooo88ittpapgtrgrrqipltj4lmgkomnkmlllmtkm0mmmmmmmnnmjmkasrfgunffduuvkkekmmmlmmsngsl1v1f9
+bvbcbrc9obqbb9b919ilhjotdllqllcdlp8pp1phsbbqqqtbqbt99iakkmmftfpmfvmvvfpmekm5mmvvnv6l3urrqmddklfmuaovvvsvmmvuo9ttqrbtttgtttrpqshrhqihjmkviqrtpppooqttsbrttttttvpqltm5lvimvuuvvumntunminunpvvnrvntnnluvvuvsfvdvvvnuelmvvmrusnosl4v1fv
+gtqpqhcr9rqo00ghh0ig3i9h5g5hig8g6ogo0p8hp991990eb9p9gg255e542ef4e44fe4226232753e26663dd5b554e45443eef55e44enh7f4444ere0e44ee6i22245322c6772se04dagd7e4eeef5fe6e25dmc97fagrff45424bfqh43l5d72255fahpgoa5a2f45f52ff2agefg44f167
+tvtsrrttrtrtqgthrhjlhlth9liilltphpttpqpiqhoqgtrrqgpqrrpmefmevmkeemmmeee5em6fk64f7fn73uetnrddufeefceukmemaeuuovtf7tettrlttetffldh5r6h77kirihtpptpoietpshgiqetqgieseokr7rrvtgptatftqgrhrhqirh3iqllrpptogtpapgogqbtrgvqlglb4f1f9
+0rqp99i9oqg99t9bgg012i940g5iig2g6ggogb4hg99090ga5q990i344e4525e44444e5e452324422666632daaa54e5de53ee4eee5eeng7e425eed445545e6l0424f227c6d72se0a45de3eee44df456434dmc162fff0f454gfa4434352d72255fahd4040b3ff8ga0f4fabff5b47127
+ttrpqhtbrrrtrtgghgiihjogahillg8phpooogpioao1qqotftqptlpeefef2epeekeeeee5656264477f673dedbaceeeeee3eeeeffaeenhpfe4eree5lqeffffldf57id77k6d7ftopdegee4pereeeq5e75elfmkr7fgggfifofrgrrfhgh7jgh3iillfhggogboaggagoiofqfggggg47169
+tvtstrttttttrvthrhjlhlthdklqqltplttpppprphrvttrtotrqtlqefufmteulfvmmfejmum72kfvmfmfq3vilvdkmfeeffcufvmmmavvrovrtvftittltgrrghshhellh7mshiqqtppoolto7srtttttftvgqstour7grrgtpqogtgvtqhhiklhh3qltrhoppotipgphttrrrftqqktlgkf1f9
+qu9pqhs9q99qqg99ghi971b1904iqg6o6ggog1oir8o198i9qg99g06lmtmm2i4ldlllmqjmmijimlinmmm62ieljqsmgkmuqaoqkmmmmmrn770v99900919990c91l91110g2i1151002142088q0i20809qq97o0099194a244h404fkq450537md53255ff05daa494ae0052f4f30f554kn1m9
+tvqsrqttrtttrtthhqjghjtljlllqleplooooipltbrqgqtetvpqtramvvvmuilmmvmmvvpmulmvnmvunnvl3tvmrvtumvvvtjuuvvvvqmurovqvtbg91rdrdr9hg1l911irh3l155511ei56999r9rf999trvq8t9dr9r9vvffnpd5fvvvnk3k5mnq75267hfpvrrrbqalkvffvfvkfjfv5bkvhvn
+9u9c8bsgrcco9i99h90l23dha95i1g2g7goo8gohg9909909f089913llmlk2i4kdkkkmkeiikjhkminmmm62tlljklkilumgasqlmmmkmkf779v989009100d0c91170110g0i1050112102080q0i20809qq07o009919fa2242f04fkbn204375a73255f50ddj2492040052fkff1f044kn1f7
+qvqpagtqrtqogtrhi9jl7irkbgbiigepdooogipiparv9giaob99qlemmummkillmlmvmmjkkmjikmmnnvm63utpjttstmuutjuumusmmqqn77qvg9g009199q0gg1l8111ig1i1551416i17488rarb980qqu98t809919kdf4fpkafvvqn4153m7d75257hfamkqrjo4aekfvbfvkf2ff5bkvhm9
+tvqsqhttttttrttirgjqhjtldhklqltpltppptpqtbtvtttettprtrqvuvmmvvummvvvmqumuvmimnvunvng3vuvrvttuuvvtjuvuvvvqrquovqvtfr919dr9rbhqgl911irh2l15i55ifv4a799rbrf999rrvrftd9r9rgvvfjnpvvkvvvq51k5mnv75267tfrvvrrjqafevfvvfvvibkv5bkvhvn
+ef5aeetdreee6fg2422l260577l7ig2fh5eaga0hphfl4eg2eg5eqep789apqo9irq99gp9o1g91i1ih9gliiih7goqogei9og99ipp9ht9r0b5e2ej5cfe55e546252556226c6662nd5aea5e2e3ee4ee5f6525fmsr64a2ff22044fbf434257f73255rfaaa042b2f400a0f54f25044hn1m9
+rrtptrtttttrrtthhrjlditkqhlqll7ploooopolrhtletptftpqtlp79tvstrrttvqgrratqhgqlhliklqqqiqopoqoroqttltttptvrtttrtef7fmefmfeeuee6mf5emnd77n7dffsevdvfev2veffeufem7mfpsmur7ff5gtpgoqfgrrqqg3l7g73i76rfhtga4govrrtftgrfrtbftlghv1m9
+4ee05e4co55e6f42222636067276ig6ffdodaa0h5f44ee4d5qe4qec71q9p9oc1q9g99g9o0h951bb0ihiiiih7g8qo9ehgbb9bgpsogggo12f52455ce04555d620254522776762k45d4a5e2eee45c5e56i35dmk972a540f25544a2f35377d73267faba4b2bb4f6a4f2f44a05044hn1m9
+orqpefegrgerqig4ghjlhihhhlkflkegldtodeoioheerrpgrtpqrip78tqscrqirgrggpaohhghghihkklqlihfpprpboiqgggtrptthqqobrfe25eedfe55eef6ld5e76277c677fneeddaee2kefdfeffe6l4fdmsr7gdgf4ffff5rq4gg5hkif73277ffgf4obfoagcaafffarfbl55bhv1m9
+tvtsrhsqrqrtrtthhrjlrloiqrllqllplgtpoqplqqogtsrrttprtlqm9tvsqttitqtrrrlqhqrqrhljlrlrqnigpttpqpqtoqtttqtvrttrgtme4mmkfkfveeeufmkmmmff7mmfdqvsmvrdfee4vfmemumkf7mekeour7tgqtvitogftrrthgitjghiimtlfhptoggogrfttgrrtttgutldkv1vn
+efeben4iu4ef6e44447fm504477glg4ffdqqfacoded5ueddddf54mf7999paoqirqbbcp091hh5lhj99klhlihdgoqob6l90qs9g9s80qqoi7kkkmkkdlgmk44mmli4kf725m66mfinnlktqculmumukulkmilj4uje9f870b188q000618gtg00k00gbab0044006548ptq0188qbu580888004
+mufufomuuufi7fe5mvmmpm5f5mmvpkduoqqrqrdtufvfuvueemvi4oum9tvsdptttvtgrrlqhhqhqtljklqqqnigpprpopqgtttttqt9rttttqlmmmmvummmmumtmmlmvkm2incnnqvsuqquvtvmuuuumvulmmmmovmkrfd70t5obt5bctgvgugbbkqvlgls0k444bvcc8qtqq1bdsqvuqkbqb5b8
+4ee04k4eu4e464444f5fg40f467flg4ffdqddeahee44ef5dd5f44mc6891p9bq17q99999oh9afb821090iii9fgoqobeiqgg9b99t94q9og6kljkkkdlgkl44l2lg4m6525m66d6mnklqtqlmkmumkkskljmkk4tbk9f870b188800b6188cg00b000b0b0044404448ptq01888bu0808885b4
+effbeneeu5ff7eu54m7fn55k4flvok4uhuriqidtsef5euueeek5ume79qasqotgrvgbrgarhhgglhl9kgiliihooprppeltslrtrptghqgor9mmlllmkmmlmummfmllmfm2mn66m7vnlqttvmumnuutmtlmmnlm4umuffd70b1ob800c6g8gtg00k0qgg0l0k4449e548qtq0j88sbu58k88bqc8
+mffufomuuufn7fu5vvmmpm5v5nnvttduovuquruttfvfeuueefveuofm9tgtvptrrvrttrgtqihhlhvjlllqlnqppttpqoqttttttqtvrtqrtrvvnvmvumvvmuntmqmmvmnknncnnovsuvvuvtvvuvvuvuvvvnmnoumumfdn8t5octdbqtgvgugbbkqvlgas0tt5bilmvqqtsqlbdsqvuqkbqbvt8
+jo81g99gr3t4rvo900g8b8gaq11bg3140ahooj890o9qi99r7g9qtcb8kemmhmmukmm4likii2iklkimimmmjmdllmqk8nkklmtkskmmlmkm2fm3c960010ad9800qq0d90101h1i024b0h00808g0g170c08908gl800f4ff44d54aem45mf2nj444uf7f6665k0v4e7f05eeed44fif54
+upomqrttttvrsvptqgnvrghhtgltli4labrtprootrhrvp9tqhrtvtttmeqmsmqummmjmvummemmsvvnnnnomvkvqqruvouvntvttltvmvvvvgvvlb79rqrdiqqq9rvrqh1qlih1j0vbl5ot880ipirc89q1rqrbqud19kiumuumkfufnfumjfqufvmvvnnffffrtvdfnufevemu7uuvmef
+po81q99c9718p0o9090b90919b1rgi40019igj89199qi9819h99o999k2ljkkkjmkk4likkm2fknmjmimighkdkqmls0nkgklmmskj4kkkk2fm319600006998009o00g0101g1d020b0g00500g9908001890081000fee5e4d4fae4445222e4d4df22666d25nd47e054eec04eeeee
+uo8mr9oqqtghpqpqgqgeh9g1qgirli9a1ahoojo9t9qrqg9r9hqgr9irmemkkmmumlm4ljmmm2imtmkmnnmmmmdrrqqurnuqmuvttmmrlmml3gu3196d919bdq999drr9h1101h1i02ll5h0080ig9g1a0cirr989kd19mffeuee5qaflffmf22f6m5um7f7e6fdqnef7f5eeeed4euumff
+upomrgtrrtiqsvttrrnqhhhatlltlrmlabipprpttotrtpbtqrrttrvtvmomtvvvvmmrvnvnnmmmunvnvnnomvktuvrvtovtnvvvuqmvlvvmuovveb7r9rrdir9d9qrrdh1ilih1rq5tlro9989tpigcdrrrrrrbglr19ouimvuikufmmuumjfnkfmmuvnnvffmvtviqnffufffu5vvvnmi
+jo8l45e44254et44ref222452i627776627i1ba5cof4e5a4ch5ee4eeng7eo2erer5l455reg0dg555g7676677soppoagetsq44ec55e74ple81969gdqbiqoq0rog0hghligh1054lggggo9gg9ggogg1rrd881gg0k5eff5c44a5ff4m222f6444f76266dkd5de7f0de6ed44ffeee
+upomftttgteqtvpttqnvfg5htlf3ljfnf3hppjptdrtegedeeqettgtrrhvqtqgrtttqggetpikhrglgrq7cqliqtppttgottsutsiqtetv5qtomcb7gtqrgptttrtrr9qhqqlhhi0itrroootgtovphtttirtgbplrl9vefmueekjfemuev5fnufmmfm7ffffmrqvuf7u5efeee5euufif
+jo8l4fdee2e4ed5f5ef222532742g662622a5bd54ef5e5aedf45eae4ng75e4eeeff4454e4fg2226gg26c6662sd0ddfdd4er54fgefe644ge31969gg9biqo9ggog0g11cig1d054lgg80990g0gb8gcgo9g8g1g19kee4f5d44aef4e5227e6444f2626622d5447405ee5c44e55e4
+pogl5geeq2ehfqoqegicfefh5i52g776732dojoqdoqfegeedhfeqaeeng9eqgqggrggqgetghlhheljhj6c6677tgpgogee7ptetiqgqrveesemcb7gqhgfprtgrrrrthghllhhh0iqrhhggogig9ggoqgrrqg9plqg9mfe4fee5fbekefmff7efm4dmnfffffbdvde7f0eeeed45fe5ee
+upomttogttgqsvttgqiqrhgqolgqhqf7f3qgpootortsisfsohttrgitrhvttvrrvtrltrttpilhqgqlrvlkulqqtptppltotsutttttrtviqtqmeb7rtqrgttttttrtthhqvlhhiqitrrogoootpiphttrrrrrgqurlgpuumiumkuufnuuvnjijfmmvvnvffffkqvufnufuffee7eufefv""".split())
+for s in labels:
+    if s=='0245':continue
+    H=region(s)
+    old=mobile(s)
+    print(s,len(H),len(old),end=' ')
+    for b in [2,3]:
+        ct=Counter()
+        for _ in range(b):
+            row=next(dirs)
+            assert len(row)==len(old)
+            for r,d in zip(old,row):
+                ct.update(blk[origins(r)[int(d,32)]])
+        assert all(ct[x]>=b for x in H-(rset-set(old)))
+        print(b*len(R),end=' ' if b==2 else '\n')
+assert not list(dirs)
+~~~
+
+~~~text
+[(0, 5), (1, 35), (2, 105), (3, 140), (4, 70)] [(2, 10), (3, 30)]
+[5, 10, 10, 10, 10, 10, 10, 5]
+0134 2250 227 734 1101
+0135 2466 221 734 1101
+0145 2268 222 734 1101
+0235 2366 221 734 1101
+0236 2114 221 734 1101
+1256 1974 215 734 1101
+1356 2212 215 734 1101
+~~~
+
+### 41.3　例外域的整数上界证书
+
+第零轴 0245 的 145 个固定点先各付一。活动的 222 个旧点与 2060 个外点共同留下 2696 个极大盒交集，共 30026 项点盒关联。程序按大小递减生成目录，检查一个集合是否已被包含时，只须检查包含其某个指定点的既有大团。
+
+为使数值证书能从原坐标重建，以下固定迭代步数、取整方向和破平局顺序。生成方法参考 [Pock 与 Chambolle 的对角预条件原始对偶算法](https://doi.org/10.1109/ICCV.2011.6126441)。每步调节团权和点权，取末 1500 步的整数平均，随后补足漏点并删除冗余份额。证明只使用最后的非负整数重数和每点实际覆盖次数。无须假设迭代已经收敛。
+
+~~~python
+def maxboxes(V):
+    index={x:1<<i for i,x in enumerate(V)}
+    lookup={sum(index.get(x,0) for x in h):o for o,h in blk.items()}
+    masks=[]
+    mat=[]
+    inv=[[] for x in V]
+    for z in sorted(lookup,key=lambda a:(-a.bit_count(),a)):
+        if not z:continue
+        h=z
+        row=[]
+        while h:
+            low=h&-h
+            row.append(low.bit_length()-1)
+            h-=low
+        j=min(row,key=lambda i:len(inv[i]))
+        if any(z&~masks[a]==0 for a in inv[j]):continue
+        for i in row:inv[i].append(len(mat))
+        mat.append(row)
+        masks.append(z)
+    return mat,inv,[lookup[x] for x in masks]
+s='0245'
+H=region(s)
+keys=mobile(s)
+fix=rset-set(keys)
+V=keys+sorted(H-rset)
+n=len(keys)
+L,I,boxes0=maxboxes(V)
+assert (len(H),n,len(fix),len(L),sum(map(len,L)))==(2427,222,145,2696,30026)
+from operator import itemgetter
+def sums(rows):
+    return [(itemgetter(*row) if len(row)>1 else lambda a,j=row[0]:(a[j],),len(row)) for row in rows]
+pl,pi=sums(L),sums(I)
+P=10**9
+x=[0]*len(L)
+y=[P]*n+[0]*(len(V)-n)
+X=[0]*len(x);Y=[0]*len(y)
+for k in range(4000):
+    u=[max(0,t+(sum(g(y))-P)*498//(625*b)) for t,(g,b) in zip(x,pl)]
+    z=[2*a-b for a,b in zip(u,x)]
+    x=u
+    y=[max(0,t+(P-sum(g(z)))*249//(200*b)) for t,(g,b) in zip(y,pi)]
+
+    if k>=2500:
+        X=[a+b for a,b in zip(X,x)]
+        Y=[a+b for a,b in zip(Y,y)]
+x=[a//1500 for a in X]
+y=[a//1500 for a in Y]
+def cover(B):
+    u=[v*B//P for v in x]
+    need=[B-sum(u[i] for i in q) for q in I]
+    while max(need)>0:
+        i=max(range(len(L)),key=lambda i:sum(need[j]>0 for j in L[i]))
+        d=min(need[j] for j in L[i] if need[j]>0)
+        u[i]+=d
+        for j in L[i]:need[j]-=d
+    for i,row in enumerate(L):
+        d=min(u[i],-max(need[j] for j in row))
+        u[i]-=d
+        for j in row:need[j]+=d
+    ct=Counter()
+    for a,r in zip(u,boxes0):
+        assert a>=0
+        for j in blk[r]:ct[j]+=a
+    assert all(ct[j]>=B for j in V)
+    return sum(u)-B*n,u
+a,u=cover(100000)
+assert a==18903
+print(len(V),len(L),sum(map(len,L)),a+367*100000)
+~~~
+
+~~~text
+2282 2696 30026 36718903
+~~~
+
+因此用 36718903 个团即可各盖十万次。产生候选的 4000 轮要各扫两遍关联表。给定重数后，核证只需检查总数、非负性和真实盒子的逐点计数。生成、核证与在线传送一条提示的费用各有口径。
+
+<a id="vol1-42"></a>
+
+## 42　连续三层的共同延拓与核心点舍弃下界
+
+**摘要**　现在允许改动同一轴连续三层的核心点。分别避开两端时，中层原有的 53 点都能增到 54 点。同时避开两端时，即使允许重做整张中层，仍只有 53 点。这个例子取自原码的 123 三层。进一步允许两端重做，若能增至 368 点，两端各至少要舍弃两个核心点，中层按位置至少舍弃三个或四个。
+
+### 42.1　两端共用同一个中层
+
+仍沿[第 41 篇](#vol1-41)的 F 和 W。用坐标变换把放开的层化为第零轴 c−1、c、c+1。按反射 c ↦ 4−c 可取 c = 0,1,2,6。记中层投影图为 D = C₇<sup>⊠4</sup>。它的 2401 个位置全都可用。两端距离二，相互没有直接冲突。在允许位置上分别选独立集 P、Q。记另外四层中除去 F₀、再去掉与已选两端冲突的位置后，剩余图的独立数为 e(P,Q)。
+
+**命题 106　端层给定后的精确分解。** 以 D 中的闭邻域计算，
+
+> α(W) = |F₀| + max<sub>P,Q</sub> [ |P| + |Q| + e(P,Q) + α(D ∖ (N[P] ∪ N[Q])) ]。
+
+固定点孤立。给定两端后，中层与另外四层之间没有边，故右边各部分可以同时实现。将任一码分拆为这些部分就得到反向界。
+
+取 c = 2，P、Q 分别用 R 的第三层和第一层投影。保留 R 的中层时，单独避开 P 可加 3546 或 4535，单独避开 Q 可加 3646 或 4635。两行各自只能取一个，两行没有公共位置。同时避开两端余 111 个位置，直接递归得独立数 53。只要还须共同兑现中层，两个单独最优值就不能代替上式。
+
+**端层匹配限制。** 将 P 与 Q 看成两列副本，投影相同或混淆就跨列连边。设最大匹配大小为 ν。二分图最小点覆盖定理给出 |P|+|Q|−ν 个互不混淆的不同投影。它们和中层合在一起仍是四维独立集。引用 [O’Neill 等的四次强幂上界 112](https://charlesponeill.com/maths-releases/seven-cycle-five/seven-cycle-five.pdf#page=2)，若能取到 368 点，必有
+
+> ν + e(P,Q) ≥ 256 − |F₀|。
+
+| c | 固定点 | 外侧可变位置 | e(∅,∅) | 必要匹配数至少 |
+|---|---:|---:|---:|---:|
+| 0 | 196 | 43 | 15 | 45 |
+| 1 | 191 | 60 | 17 | 48 |
+| 2 | 192 | 64 | 18 | 46 |
+| 6 | 201 | 33 | 12 | 43 |
+
+两端使外侧容量每下降一点，所需匹配数就增加一。表的最后一列使用外部 112，其余三列只用坐标。计算 e(∅,∅) 时从 c+2 起给外侧四层重新编号，每次选最小度点并验证其闭邻域是团。所选点与删去的团同时给出下、上界。中层程序同样优先删这种团。若闭邻域是团，任意最大独立集均可换入中心。否则按取、不取中心分支。
+
+~~~python
+def near(x,y):
+    return all((a-b)%7 in (0,1,6) for a,b in zip(x,y))
+for c in (0,1,2,6):
+    t={(c+j)%7 for j in (-1,0,1)}
+    fix={x for x in F if x[0] not in t}
+    H=region(t)-fix
+    X={((x[0]-c-2)%7,)+x[1:] for x in H if x[0] not in t}
+    before=len(X)
+    a=[]
+    while X:
+        v=min(X,key=lambda y:(sum(near(y,z) for z in X),y))
+        K={z for z in X if near(v,z)}
+        assert all(near(y,z) for y,z in combinations(K,2))
+        a.append(v)
+        X-=K
+    assert all(not near(y,z) for y,z in combinations(a,2))
+    print(c,len(fix),before,len(a),256-len(fix)-len(a))
+
+P,M,Q=([x[1:] for x in R if x[0]==j] for j in (3,2,1))
+def avoid(A):
+    return {x for x in product(range(7),repeat=4)
+            if all(not near(x,y) for y in A)}
+E1,E2=avoid(P+M),avoid(Q+M)
+for E0 in (E1,E2):
+    assert len(E0)==2 and near(*E0)
+    print(sorted(''.join(map(str,y)) for y in E0))
+U=sorted(avoid(P+Q))
+N=[sum(1<<i for i,y in enumerate(U) if near(x,y)) for x in U]
+from functools import lru_cache
+@lru_cache(None)
+def ind(S):
+    if not S:return 0
+    i=min((j for j in range(len(U)) if S>>j&1),
+          key=lambda j:(S&N[j]).bit_count())
+    B=S&N[i]
+    if all(B&~N[j]==0 for j in range(len(U)) if B>>j&1):
+        return 1+ind(S^B)
+    return max(ind(S^(1<<i)),1+ind(S^B))
+print(len(M),len(U),ind((1<<len(U))-1))
+~~~
+
+~~~text
+0 196 43 15 45
+1 191 60 17 48
+2 192 64 18 46
+6 201 33 12 43
+['3546', '4535']
+['3646', '4635']
+53 111 53
+~~~
+
+### 42.2　统一计入一层阻挡的外点
+
+**定理 107　连续三层的必要舍弃。** 设 C ⊆ W 是至少 368 点的独立集。在两端的每一层，C 至少舍弃 F 的两个点。在中层至少舍弃下表所列个数。
+
+| 代表中心 c | 中层原有核心点 | 至少舍弃 |
+|---|---:|---:|
+| 0 | 51 | 3 |
+| 1 | 50 | 4 |
+| 2 | 50 | 4 |
+| 6 | 45 | 3 |
+
+任意轴先按 41.1 变换中心。结论限定其余四层的核心点全部保留。25 个非核心点始终可动，补入点可以跨层。
+
+**分组原则。** 选放开的三层中的一层 t，记其核心点为 Fₜ。每个外点 y ∈ W ∖ R 在这一层挡住的核心点为 Bₜ(y)。若 C 舍弃该层至多 k 个核心点，舍弃集包含在某个 A ⊆ Fₜ 内，那么 C 落在 R 联合以下外点所成的区域中。
+
+> X<sub>k</sub>(A) = {y ∈ W ∖ R : Bₜ(y) ⊆ A，|Bₜ(y)| ≤ k}。
+
+允许不同外点各自用到 A 中不同的 k 元子集，因而一个上界可以同时排除许多舍弃方案。只须实际入选的 A 合在一起盖全 Fₜ 的所有 k 元子集。小于 k 的舍弃集可先补足。
+
+**两端及单点阻挡。** 将连续层号按次序写成 s。逐个检验 (s,t) 及其反射。对 012、123 的中层用 k = 2，其他用 k = 1。通常直接取 A = Fₜ。仅对 456 的第六层，分别取按字典序从零计的偶数位、奇数位。两组已盖全单元素集。
+
+取 b = 10⁷。固定点各用 b 个单点团，每个可动旧点把至多 b 份分给含它的各个盒，余份留作单点团。设 X 中点 y 还缺 dᵧ 份才能盖够 b 次，逐个补单点团。只要 ∑dᵧ &lt; b，独立数就严格小于 368。以下 12 行全部通过。对未拆分的 A，还得到更强的局部见证，至少有一个新点在 t 层同时挡住 k+1 个或更多核心点。
+
+程序中对同一旧点仅保留极大的外点交集。每轮加上欠量反馈后，用同一个整数偏移把每行截回总量至多 b 的非负整数向量。每 25 轮从实际盒交集重新计数。最多做 500 轮，找不到证书就中止。输出依次是 s、t、k、分组号、外点数、轮数、总欠量，组号 2 表示全层。
+
+~~~python
+def packs(s,t):
+    U=sorted(region(s)-rset)
+    old=mobile(s)
+    adj={y:set() for y in U}
+    for r in old:
+        if r in F and r[0]==t:
+            for x in origins(r):
+                for y in blk[x]:
+                    if y in adj:adj[y].add(r)
+    return old,adj
+def boxes(old,V):
+    index={x:i for i,x in enumerate(V)}
+    def family(r):
+        cells={frozenset(index[y] for y in blk[x] if y in index) for x in origins(r)}
+        return sorted(sorted(a) for a in cells if not any(a<b for b in cells))
+    return [family(r) for r in old]
+
+def proof(ops,N,L):
+    b=10**7
+    v=[[b//len(row)]*len(row) for row in ops]
+    dual=[0]*N
+    for step in range(1,L+1):
+        delta=[0]*N
+        for r,opts in enumerate(ops):
+            w=v[r]
+            a=[z+sum(dual[i] for i in cell)//11 for z,cell in zip(w,opts)]
+            c=-b
+            for j,z in enumerate(sorted(a,reverse=True)):
+                if z*j<=c:break
+                c+=z
+            else:j+=1
+            off=-(-c//j)
+            for j,(z,cell) in enumerate(zip(a,opts)):
+                u=max(0,z-off)
+                change=2*u-w[j]
+                w[j]=u
+                if change:
+                    for i in cell:delta[i]+=change
+        dual=[min(b,max(0,h+(b-y)//11)) for h,y in zip(dual,delta)]
+        if step%25==0:
+            loads=[0]*N
+            for ww,opts in zip(v,ops):
+                assert min(ww)>=0 and sum(ww)<=b
+                for z,cell in zip(ww,opts):
+                    for i in cell:loads[i]+=z
+            loss=sum(max(b-y,0) for y in loads)
+            if loss<b:return step,loss
+    return -L,loss
+reps=[('012',0),('012',1),('012',2),('123',1),('123',2),('345',3),('345',4),('345',5),('456',4),('456',5),('456',6)]
+def flip(u):
+    return ''.join(str((4-int(i))%7) for i in u[::-1])
+assert {(s,t) for u,j in reps for s,t in [(u,j),(flip(u),(4-j)%7)]}=={
+    (''.join(str((i+d)%7) for d in range(3)),(i+e)%7)
+    for i in range(7) for e in range(3)}
+for s,t in reps:
+    old,adj=packs(s,t)
+    layer=sorted(r for r in old if r[0]==t and r in F)
+    k=2 if (s,t) in [('012',1),('123',2)] else 1
+    for h in ([0,1] if (s,t)==('456',6) else [2]):
+        V=[x for x,a in adj.items() if len(a)<=k and (h==2 or a<=set(layer[h::2]))]
+        ops=boxes(old,V)
+        n,z=proof(ops,len(V),500)
+        assert n>0 and z<10**7
+        print(s,t,k,h,len(V),n,z)
+~~~
+
+~~~text
+012 0 1 2 1464 50 9487939
+012 1 2 2 2433 375 9776940
+012 2 1 2 1535 50 8948493
+123 1 1 2 1420 50 7590507
+123 2 2 2 2332 100 7540621
+345 3 1 2 1512 425 9905419
+345 4 1 2 1532 125 5057753
+345 5 1 2 1625 75 6310413
+456 4 1 2 1389 250 9756028
+456 5 1 2 1643 150 8676298
+456 6 1 0 1170 275 8849885
+456 6 1 1 1164 425 8977864
+~~~
+
+### 42.3　中层的全部小舍弃集
+
+中层另用 0、1、2、6 四个中心，分别取 k = 2、3、3、2。对每个入选的 A，给 X<sub>k</sub>(A) 中每个外点指定一个旧邻点。验证同一旧点收到的全部外点两两混淆，就有 367 个团。程序优先安排可选旧点最少的外点，失败时更换排序或细分 A。取舍只影响寻找过程。最后从所有 k 元集合中实际删去已盖住的组合，必须恰好删空。
+
+~~~python
+from itertools import product, combinations, combinations_with_replacement
+from collections import defaultdict
+from random import Random
+def around(x):
+    return product(*[((a-1)%7,a,(a+1)%7) for a in x])
+def conflict(x,y):
+    return all((a-b)%7 in (0,1,6) for a,b in zip(x,y))
+
+def bits(s):
+    while s:
+        m = s & -s
+        yield m.bit_length()-1
+        s ^= m
+
+def certify(c,k):
+    T = {(c-1)%7,c,(c+1)%7}
+    fixed = {x for x in F if x[0] not in T}
+    pool = set(product(range(7),repeat=5))
+    for x in fixed:
+        pool.difference_update(around(x))
+
+    core = sorted(x for x in F if x[0]==c)
+    a = len(core)
+    M = defaultdict(int)
+    H = defaultdict(int)
+    for j,x in enumerate(core):
+        for y in around(x):
+            M[y] |= 1<<j
+    for i,x in enumerate(R):
+        for y in around(x):
+            H[y] |= 1<<i
+
+    V = sorted(y for y in pool-set(R)
+               if M[y].bit_count()<=k)
+    n = len(V)
+    idx = {y:j for j,y in enumerate(V)}
+    cols = [sum(1<<idx[y] for y in around(x) if y in idx)
+            for x in R]
+    near = [sum(1<<idx[y] for y in around(x) if y in idx)
+            for x in V]
+    init = [H[y] for y in V]
+    assert min(init)>0
+
+    def trial(S,sd):
+        pri = list(range(367))
+        offset = 0
+        if sd:
+            rng = Random(sd)
+            rng.shuffle(pri)
+            offset = rng.randrange(n)
+
+        d = init.copy()
+        r = cols.copy()
+        groups = [[] for x in R]
+        active = sum(1<<j for j,y in enumerate(V)
+                     if not M[y]&~S)
+        alive = active
+        buckets = [0]*(1+max(m.bit_count() for m in d))
+        for j in bits(active):
+            buckets[d[j].bit_count()] |= 1<<j
+
+        while alive:
+            z = next(m for m in buckets if m)
+            if z>>offset:
+                j = offset+next(bits(z>>offset))
+            else:
+                j = next(bits(z))
+
+            def score(i):
+                bad = r[i]&alive&~near[j]
+                return (bad.bit_count()+4*(bad&buckets[2]).bit_count(),
+                        pri[i])
+
+            i = min(bits(d[j]),key=score)
+            groups[i].append(V[j])
+            alive ^= 1<<j
+            buckets[d[j].bit_count()] ^= 1<<j
+            bad = r[i]&alive&~near[j]
+            r[i] ^= bad
+
+            for h in bits(bad):
+                buckets[d[h].bit_count()] ^= 1<<h
+                d[h] ^= 1<<i
+                if not d[h]:
+                    return None
+                buckets[d[h].bit_count()] |= 1<<h
+
+        seen = set()
+        for x,L in zip(R,groups):
+            assert all(conflict(x,y) for y in L)
+            assert all(conflict(y,z) for y,z in combinations(L,2))
+            seen.update(L)
+        assert seen == {V[j] for j in bits(active)}
+        return groups
+
+    trace = []
+    tries = 0
+
+    def prove(S,seeds):
+        nonlocal tries
+        for sd in seeds:
+            tries += 1
+            if trial(S,sd):
+                trace.append((S,sd))
+                return True
+        return False
+
+    if c==0:
+        left = set(combinations(range(a),2))
+        for rd in range(20):
+            rng = Random(57+rd)
+            todo = sorted(left)
+            rng.shuffle(todo)
+            size = 13-rd//2 if rd<=3 else max(2,13-2*(rd-1))
+            for t in todo:
+                if t not in left:
+                    continue
+                rest = [i for i in range(a) if i not in t]
+                rng.shuffle(rest)
+                S = sum(1<<i for i in t+tuple(rest[:size-2]))
+                if prove(S,[2,0,1,rng.randrange(6,60)]):
+                    left.difference_update(combinations(bits(S),2))
+            if not left:
+                break
+    else:
+        pref = {
+            1:[0,4,2,3,7],
+            2:[0,2,4,1,3],
+            6:[0,4,2,1,5]
+        }[c]
+
+        def rec(h):
+            S = sum(1<<i for i in set().union(*h))
+            if any(m==S for m,t in trace):
+                return
+            L = S.bit_count()
+            seeds = range(30) if L<=k else pref[:3 if L>9 else 5]
+            if prove(S,seeds):
+                return
+            y = max(h,key=len)
+            j = h.index(y)
+            if len(y)==1:
+                return
+            for t in (y[::2],y[1::2]):
+                rec(h[:j]+h[j+1:]+(t,))
+
+        bins = [tuple(range(j,a,8)) for j in range(8)]
+        for h in combinations_with_replacement(bins,k):
+            rec(h)
+
+    left = set(combinations(range(a),k))
+    for S,sd in trace:
+        left.difference_update(combinations(bits(S),k))
+
+    print(c,a,k,len(trace),tries,len(left))
+    assert not left
+
+for c,k in [(0,2),(1,3),(2,3),(6,2)]:
+    certify(c,k)
+~~~
+
+~~~text
+0 51 2 66 255 0
+1 50 3 94 116 0
+2 50 3 95 119 0
+6 45 2 59 237 0
+~~~
+
+四行分别列中心、核心点数、k、成功分组数、尝试次数和未覆盖组合数。共 314 张表覆盖 41465 个最大规模的舍弃集。若按候选码枚举，许多相同的局部相容关系会被重复检查。这里的计算费用按分组、外点分配和组内点对核证分别发生。对 123 的原码两端所作的检验，仍允许同时重排三层后出现更大的码。
+
+<a id="vol1-43"></a>
+
+## 43　相同独立数下的伙伴分离与两块共同上界
+
+**摘要**　将[第 41 篇](#vol1-41)的四层博弈与另一场独立给出线索的博弈并行。单独看，每个四层域一条提示都至多含 367 个输入。60 个区域与任何伙伴恰乘。另 10 个区域接上某个独立数为 40 的伙伴，能比相乘多放至少一点。若第二块也必须取自这 70 个区域，联合选择至多容纳 134729 点。
+
+### 43.1　给定伙伴独立数的整数运算
+
+两场博弈的合法输入取直积，私人线索逐项给出，须同时恢复。不同联合输入当且仅当两项各自相同或混淆时才会混淆。记强积为 W ⊠ Z。任一有限简单图都可由这样的单项博弈实现，为每条边给一个只在两端可能出现的线索，再给每点一个专属线索即可。
+
+**命题 108　固定独立数的伙伴极值。** 对正整数 s，记 p<sub>s</sub>(W) 为在每点放非负整数重数 mₓ、每团总重至多 s 时的最大总重。则
+
+> max<sub>α(Z)=s</sub> α(W ⊠ Z) = p<sub>s</sub>(W) ≤ ⌊s f(W)⌋。
+
+W 非空。取联合码，按第一项 x 计数。对 W 中每个团，码在该团中的第二项投影必须单射且独立。于是重数可行，再按分数团覆盖相加即得上界。
+
+反向取最优重数。最大团重必达 s，否则可再添一个副本。给每个 x 建 mₓ 个相互独立的副本。不同原点的副本之间，当且仅当两个原点在 W 中不相邻时连边。该图 Z 的独立数就是最大团重。将每个副本与其原点配成一条输入，便得到所需联合码。同一构造也适用于任意最大团重达 s 的可行表。
+
+这是[分数打包与强积的经典伙伴构造](https://arxiv.org/pdf/2311.16390#page=3)在指定整数预算下的写法，参见 [Hales](https://doi.org/10.1016/0095-8956(73)90014-2) 和[相对分数打包](https://arxiv.org/pdf/2307.06155)。对给定的 Z 仍要在同一张图中实现每行，不能自由替换伙伴。具体地，要在 Z 中同时找到大小为 mₓ 的独立集，对 W 中每条边，两端的集合须不交且并集独立。这也足够，因为把它们逐行放入就是实际的联合码。若 f(W) = α(W)，取两个最大独立集的直积就达到上界。第 41 篇的 60 个普通四层域及 40 个特殊小域都属此类。
+
+### 43.2　0245 的三张整数表
+
+**定理 109　受限域的伙伴增益。** 记 W 为第零轴 0245，或其对称像。下表每行均可实现。一个严格增益伙伴所需的最小独立数介于 6 与 40 之间。
+
+| 伙伴独立数 s | 直接相乘 | 共同选择至少 | 净增至少 |
+|---:|---:|---:|---:|
+| 40 | 14680 | 14681 | 1 |
+| 1739 | 638213 | 638472 | 259 |
+| 10000 | 3670000 | 3671534 | 1534 |
+
+由最后一行和 41.3 得 367.1534 ≤ f(W) ≤ 367.18903。若 s ≤ 5，上界的非整数余量至多 0.94515，不能净增。若 s ≥ 40，可将第一张表与 s−40 份 R 的指示向量相加，故每个这样的 s 都有严格增益伙伴。
+
+为构造小伙伴，先给外点放整数权。记全部盒中的最大外权为 s。对每个旧点 r，令 cᵣ 为含它的盒中的最大外权，放回 s−cᵣ 份 r。因为每盒至多有一个旧点，这样恰好用满每个旧点处的可用份额。净增为外权之和减去 ∑cᵣ。程序用活动域的极大盒交集作试调，最后从全部 16807 个盒直接核定。其他两张表从点权取整，先消超重再补入。核证无须列出伙伴的全部边。
+
+### 43.3　部分整覆盖与两块联合限制
+
+**命题 110　局部覆盖的两侧计价。** 设 α(G) = a。若 G 的一部分可用 h 个团覆盖，余部 J 有 α(J) ≤ a−h，则对任一伙伴 H，
+
+> α(G ⊠ H) ≤ h α(H) + (a−h) f(H)。
+
+第一部分按左团计费，每团至多容纳 α(H) 项。余部改按右图 H 的分数团覆盖计费，每个右团至多容纳 α(J) 项。两者计的是互不重叠的两部分输入。
+
+**定理 111　两块共同上界。** 各自在这 70 个区域中任选并固定一块，允许联合编码。只要有一块普通，独立数恰为 367² = 134689。若两块均为 0245 型，独立数介于 134689 与 134729 之间。
+
+**证明。** 取 41.3 的十万重表，剥去 145 个孤立点，再取重数最高的八个团。八团在活动域中的并有 156 点，含八个旧点，重数合计 733200。删去这八个团的所有份额，表的其余部分仍覆盖余部 J 每点十万次。于是
+
+> α(J) ≤ ⌊(22218903−733200)/100000⌋ = 214。
+
+J 还有 214 个旧点，故取等。将 h = 153 代入命题 110 得
+
+> α(W ⊠ W) ≤ 367² + ⌊214 × 0.18903⌋ = 134729。
+
+[Itty 等的十维构造](https://arxiv.org/pdf/2607.21517#page=5)有 134753 点。故任何同样大小的码，在每一份这样的两块直积域之外都至少有 24 点。这项比较引用公开规模，受限域上界本身不依赖十维构造。
+
+**整数复算。** 接 41.2 在定义 triple 前的公共部分和 41.3 的完整程序。下列输出只列新增行。前两行是 s、净增、总重。末行列剥离的活动点数、去掉的重数和两块上界。
+
+~~~python
+def pack(s,shift=7):
+    v=[(s*t+shift*P//10)//P for t in y]
+    ex=[sum(v[j] for j in row)-s for row in L]
+    def change(j,d):
+        v[j]+=d
+        for i in I[j]:ex[i]+=d
+    while max(ex)>0:
+        j=max((j for j,t in enumerate(v) if t>0),
+              key=lambda j:(sum(ex[i]>0 for i in I[j]),v[j]*P-s*y[j],j))
+        change(j,-1)
+    for j in (sorted(range(n),key=lambda j:-y[j])+
+              sorted(range(n,len(V)),key=lambda j:v[j]*P-s*y[j])):
+        change(j,-max(ex[i] for i in I[j]))
+    w=dict(zip(V,v))
+    w.update({r:s for r in fix})
+    assert min(v)>=0
+    assert max(sum(w.get(j,0) for j in r) for r in blk.values())==s
+    return sum(w.values())-367*s,v
+def small():
+    v=[(42*t+P//2)//P for t in y]
+    v[:n]=[0]*n
+    load=[sum(v[j] for j in row) for row in L]
+    for turn in range(4):
+        todo=sorted((j for j in range(n,len(V)) if v[j]),
+                    key=lambda j:(v[j],j),reverse=turn%2==0)
+        for j in todo:
+            touch=set(I[j])
+            cost=[]
+            for a in {L[i][0] for i in touch if L[i][0]<n}:
+                yes=max(load[i] for i in I[a] if i in touch)
+                no=max((load[i] for i in I[a] if i not in touch),default=0)
+                cost.append(no-yes)
+            d=max(-v[j],min(cost))
+            v[j]+=d
+            for i in touch:load[i]+=d
+    b=max(load)
+    for j in range(n):v[j]=b-max(load[i] for i in I[j])
+    z=dict(zip(V,v))
+    z.update({r:b for r in fix})
+    assert min(v)>=0 and max(sum(z.get(i,0) for i in h) for h in blk.values())==b
+    return b,sum(z.values())
+
+for s in [1739,10000]:
+    k,v=pack(s)
+    print(s,k,367*s+k)
+print('small',small())
+q=sorted(range(len(L)),key=lambda i:-u[i])[:8]
+rem=set(V)
+for i in q:rem.difference_update(blk[boxes0[i]])
+assert len(rem&rset)==n-8
+print('peel',len(V)-len(rem),sum(u[i] for i in q),
+      367**2+(n-8)*a//100000)
+assert sum(u[i] for i in q)>7*100000+a
+~~~
+
+~~~text
+1739 259 638472
+10000 1534 3671534
+small (40, 14681)
+peel 156 733200 134729
+~~~
+
+### 43.4　固定区域与依前缀换域
+
+令 B = 367.18903。固定 k 块的区域序列，逐块使用分数团覆盖，团的直积仍为团，权重相乘给出 B<sup>k</sup> 上界。若一份码可以由 l 个这样的直积域合盖，码长至多 l B<sup>k</sup>。当 log l = o(k) 时，折回每个七圈坐标的增长因子至多 B<sup>1/5</sup> &lt; 3.258202。最后一处可直接将两边取五次方比较整数。这个受限上界低于 [Buys、Polak 与 Zuiddam 的一般构造下界](https://arxiv.org/abs/2607.29681)。
+
+反过来，容纳至少 λ<sup>5k</sup> 个输入需 l ≥ (λ⁵/B)<sup>k</sup>。当 λ⁵ &gt; B，所需域数至少指数增长。这个计数限制本身没有规定玩家必须显式发送域编号。
+
+**命题 112　依前缀换域的充分条件。** 在每个深度，对任一仍两两混淆的前缀团 Q，把这些前缀后所有可能的下一块输入合并。若每个这样的并都能以分数团费用至多 B 覆盖，则总码长仍至多 B<sup>k</sup>。
+
+从空前缀的一个团出发，对当前覆盖中的每个团 Q，取它与上述并集的覆盖团的直积，限制到实际延伸，权重相乘。每个新前缀仍得到至少一单位覆盖，总权增加至多 B 倍。逐层重复即证。实际构造只需对归纳中用到的团提供共同覆盖。
+
+只限每个前缀各自的费用会失败。在七圈上，第一位允许 0、1。依前缀分别把第二位固定为 0、2。各次单独只需一个团，两个完整输入 00、12 却互不混淆。更长时，按前一位在两元素团内的编号，下一位选用 {0,1} 或 {3,4}，最后一位在指定团内只取第一项。从第一团 {0,1} 出发，k 位可得 2<sup>k−1</sup> 个互不混淆的词，首次不同的编号在下一位被分开。这个反例针对一般的逐前缀定价。0245 型区域 W 的香农容量是否满足 Θ(W) &gt; 367，等价地，是否存在正整数 k 使 α(W<sup>⊠k</sup>) &gt; 367<sup>k</sup>，仍未确定。
