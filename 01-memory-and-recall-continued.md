@@ -1,8 +1,8 @@
 # 不完全信息下的决策复杂度理论
 
-**卷一　博弈值、表示与信息复杂度　·　10–33 续册**
+**卷一　博弈值、表示与信息复杂度　·　10–39 续册**
 
-[研究目录](./README.md) · [卷一正册（01–09）](./01-memory-and-recall.md) · [10　记忆率计算](#vol1-10) · [11　查询权限](#vol1-11) · [12　集中记忆](#vol1-12) · [13　张量与通信](#vol1-13) · [14　平面询价](#vol1-14) · [15　共享中继](#vol1-15) · [16　逐坐标误判](#vol1-16) · [17　多尺度询价](#vol1-17) · [18　共同答案](#vol1-18) · [19　近最优编码](#vol1-19) · [20　批量观察](#vol1-20) · [21　部分同答](#vol1-21) · [22　随机位与报告率](#vol1-22) · [23　私人线索](#vol1-23) · [24　同参数替换](#vol1-24) · [25　七边形强幂](#vol1-25) · [26　平衡取整](#vol1-26) · [27　局部一致性](#vol1-27) · [28　五行障碍](#vol1-28) · [29　完整费用等价](#vol1-29) · [30　组合增益](#vol1-30) · [31　指数分离](#vol1-31) · [32　截面延拓](#vol1-32) · [33　仿射替换](#vol1-33)
+[研究目录](./README.md) · [卷一正册（01–09）](./01-memory-and-recall.md) · [10　记忆率计算](#vol1-10) · [11　查询权限](#vol1-11) · [12　集中记忆](#vol1-12) · [13　张量与通信](#vol1-13) · [14　平面询价](#vol1-14) · [15　共享中继](#vol1-15) · [16　逐坐标误判](#vol1-16) · [17　多尺度询价](#vol1-17) · [18　共同答案](#vol1-18) · [19　近最优编码](#vol1-19) · [20　批量观察](#vol1-20) · [21　部分同答](#vol1-21) · [22　随机位与报告率](#vol1-22) · [23　私人线索](#vol1-23) · [24　同参数替换](#vol1-24) · [25　七边形强幂](#vol1-25) · [26　平衡取整](#vol1-26) · [27　局部一致性](#vol1-27) · [28　五行障碍](#vol1-28) · [29　完整费用等价](#vol1-29) · [30　组合增益](#vol1-30) · [31　指数分离](#vol1-31) · [32　截面延拓](#vol1-32) · [33　仿射替换](#vol1-33) · [34　缺口消耗](#vol1-34) · [35　秩检验](#vol1-35) · [36　截面延拓](#vol1-36) · [37　混合奇圈](#vol1-37) · [38　极小增广](#vol1-38) · [39　条件覆盖](#vol1-39)
 
 全卷 $`\log`$ 以 2 为底，$`\ln`$ 为自然对数。
 
@@ -5314,3 +5314,1320 @@ print(len(S0),len(G),sum(count(g) for g in G))
 **边界与来源。** 上面的达到例与 [Baumert 等定理 7](https://www-math.mit.edu/~rstan/pubs/pubfiles/17.pdf#page=9) 的构造只差坐标置换和换号。原式为 (i,j,k,u,v)，其中 u = 2i+2j+2k，v = 2i+4j+6k。取 (u,k,−i,−v,j)，前三项作 (x,y,z)，后两项恰为 −2x−2y−2z 和 −3x−y+z。定理 90 要另证的是统一间距下所有有限子群的上限。离散码含两个平移周期的条件也见[外部讨论](https://einsteinarena.com/problems/shannon-capacity-c7-5/threads/325)，它与此处圆环子群舍入前的间距要求不同。[Polak 与 Schrijver 第 3 节](https://arxiv.org/pdf/1808.07438#page=3)的 382 元起点只要求 108/382 &lt; 2/7，舍入后要删补，故与定理 90 相容。若找到 368 点，须逐一核对 67528 对并重新比较[容量构造资料](https://teorth.github.io/optimizationproblems/constants/9a.html)。此处没有这样的见证，也没有证明它不存在。
 
 [回到卷一 32](#vol1-32) · [研究目录](./README.md)
+
+<a id="vol1-34"></a>
+
+## 34　谱缺口的逐层消耗与真实码的矩阵秩
+
+**摘要**　把两段输入放到同一条提示下，联合选择能够消去多少原有的容量缺口？在每个有限块都未取等时，容量严格低于给定上界，当且仅当沿倍增链消去的缺口比例之和有限。低秩的最优码可以限制组合增益。反向则存在一族图，组合增益趋于一，但所有两段最优码都要用越来越大的秩。
+
+### 34.1　从一次合并到全部后续合并
+
+沿[第 30 篇](#vol1-30)的私人线索博弈。源只见输入，接收者凭一条提示和私人线索精确辨认它。每个位置先规定输入和线索的合法配对，再对各位置的配对集合取直积。一条提示最多容纳 aₘ = α(G<sup>⊠m</sup>) 个输入，G 为非空有限简单混淆图。令 Θ 为其香农容量，c ≥ Θ 为指定上界。对数以二为底。
+
+固定 n ≥ 1。第 j 步取 m = 2ʲn，记
+
+> gₘ = a<sub>2m</sub>/aₘ²，　Lₘ = log(cᵐ/aₘ)，　rⱼ = log(gₘ)/(2Lₘ)。
+
+Lₘ 是一段相对上界少掉的位数。两段分开设计少 2Lₘ 位，合并后其中 rⱼ 的比例由联合选择补回。
+
+**命题 91　缺口消耗判据。** 若链上每个 Lₘ 都严格为正，则 0 ≤ rⱼ &lt; 1，且
+
+> log(c/Θ) = (Lₙ/n) ∏<sub>j≥0</sub>(1−rⱼ)，
+>
+> Θ &lt; c　当且仅当　∑<sub>j≥0</sub> rⱼ &lt; ∞。
+
+由 L<sub>2m</sub> = 2Lₘ − log gₘ，除以 2m 即得相邻两项 Lₘ/m 的比。连乘后按命题 84 取极限。若级数收敛，尾部 rⱼ ≤ 1/2，此时 rⱼ ≤ −ln(1−rⱼ) ≤ 2rⱼ。反之左边的不等式对全区间都成立。这就证明乘积为正的充要条件。若某一 Lₘ 为零，直接有 Θ = c，之后不再定义 rⱼ。七边形取 c = ϑ(C₇)，由 30.2 的共轭根论证，沿任意这样的链都没有零缺口。
+
+**增长上包。** 若从 n 起每个倍增尺度都有 gₘ ≤ K m<sup>β</sup>，其中 K &gt; 0，则
+
+> Θⁿ/aₙ ≤ K(2n)<sup>β</sup>。
+
+命题 84 的乘积中权重 2<sup>−j−1</sup> 之和为一，加权平均 j 也为一。对上包取对数求和即可。β &lt; 0 与 gₘ ≥ 1 冲突。若从更晚才有此界，须从那个块长起算或另乘前缀。特别地，只要已证 aₙ ≤ U 且 UK(2n)<sup>β</sup> &lt; cⁿ，就能严格改进 c。
+
+七边形还有更精确的条件。**在这条链已证上述多项式上包的前提下**，Θ &lt; c 当且仅当链中某个 m 满足
+
+> aₘ K(2m)<sup>β</sup> ≤ cᵐ。
+
+必要性来自 aₘ ≤ Θᵐ 和指数差最终超过多项式。充分性只需再查等号。若 Θ = c，重新从 m 起求加权和，每一项都须取等。特别地 g<sub>2m</sub> = K(2m)<sup>β</sup> = cᵐ/aₘ。左边有理，右边无理，矛盾。用 aₘ 的已证上界替换它仍然充分。尚未在七边形上取得能启动这个判断的全尾界。
+
+第 31 篇的 1554 点图取 c = 108 时，各 rⱼ 均为零。30.5 中给 17 点图再添一个孤点，取其 Lovász 数为 c，每次增益都至多 17/16，各 Lₘ 都严格为正，但 Θ = c，故消耗比例之和发散。
+
+### 34.2　上界中的累计损失
+
+用任一上包 a<sub>2m</sub> ≤ Uₘ ≤ c<sup>2m</sup> 代替第二段合并后的真值，得到 rⱼ<sup>U</sup>。仍假定各 Lₘ &gt; 0。则
+
+> ∑ rⱼ<sup>U</sup> &lt; ∞　当且仅当　Θ &lt; c 且 ∑ log(Uₘ/a<sub>2m</sub>)/m &lt; ∞。
+
+两者之差逐项为 log(Uₘ/a<sub>2m</sub>)/(2Lₘ)，均非负。若 Θ &lt; c，Lₘ 夹在 m log(c/Θ) 和 m log c 之间，故两列误差同时可求和。若 Θ = c，真值级数已经发散。这里的和只沿上述倍增链。由此只要找到可求和的消耗上界就足够，检验这种上界时无需预知 Θ。反过来，一串不可求和的上界不能判定真实容量。
+
+例如在七边形上，按 [31.4](#vol1-31)，联合检验行数至少为 2<sup>dₘ</sup>7<sup>m−dₘ</sup> 时，松弛比真值至多大 (7/6)<sup>dₘ</sup> 倍。只要 0 ≤ dₘ ≤ m 为整数且 ∑ dₘ/m 有限，两个级数就同敛散。取 dₘ = ⌊log m⌋ 即可。代价仍是要维护接近全部行的联合信息。
+
+### 34.3　最优码在两段之间的矩阵
+
+将一份最大码的两段分别作为行、列，以零一矩阵 P 记录所选输入对。换坐标次序再分成两半也可。记 σ 为最大奇异值，稳定秩为 ‖P‖<sub>F</sub>²/σ²，其中分子为全部元素的平方和。这里只度量码本的实际支撑，下一篇才讨论由混淆关系许可的拟合矩阵。
+
+**定理 92　真实码的秩界及其逆向障碍。** 对任一这样的 P，
+
+> gₘ ≤ ‖P‖<sub>F</sub>²/σ² ≤ rank<sub>ℝ</sub> P。
+
+第一处等号当且仅当 P 的支撑恰是两份大小为 aₘ 的独立集的直积。又有一族图在 m = 1 时 g₁ 趋于一，但每份最大码的稳定秩都趋于无穷。
+
+**正向。** 每行和、列和都至多 aₘ。对单位向量 v，逐行用 Cauchy–Schwarz 不等式得
+
+> ‖Pv‖² ≤ aₘ ∑<sub>j</sub> (第 j 列的和) vⱼ² ≤ aₘ²。
+
+而 ‖P‖<sub>F</sub>² = a<sub>2m</sub>，也等于各奇异值平方和，故两界成立。若 σ = aₘ，取达到它的 v。vⱼ 非零的每列有 aₘ 个一，碰到这些列的每行也有 aₘ 个一，且行内取到的 vⱼ 全相等。因此从任一这样的列沿非零元走到的整个二分连通分量，两侧度都为 aₘ。
+
+这些满行的行标两两不相邻。否则两行的列标必须不交且合起来独立，超过 aₘ。满列同理。故该分量两侧都恰有 aₘ 个点，形成完整直积。任一其他输入对的两段各自都与相应的最大独立集中的某一点相等或相邻，于是会与直积中的某一对混淆。反向看直积矩阵即知。
+
+因此，只要求每个尺度**存在**一份最大码和一种等分使其稳定秩至多 K m<sup>β</sup>，便可用 34.1。若只找到一份有 b 个输入对的码，尚需有证据保证 b ≥ λa<sub>2m</sub>，λ &gt; 0，此时相应上界须除以 λ。任意取一份小直积不能用于判优。
+
+### 34.4　小增益与高秩同时发生
+
+令 q = 5<sup>2s+1</sup>，s ≥ 0 为整数，t = √q，b = ⌊t⌋。取 q 点 Paley 图，在有限域中差为非零平方时相邻。另取 b 个独立点，补齐两部分间全部边，得到 G。
+
+设 A 为 Paley 图的邻接矩阵。由[标准 Paley 图参数](https://aeb.win.tue.nl/2WF02/spectra.pdf#page=124)，各点度数为 (q−1)/2，相邻和不相邻异点分别有 (q−5)/4、(q−1)/4 个公共邻点。故在全一向量的正交补上有 A² + A = (q−1)I/4，特征值为 (−1±t)/2。于是
+
+> M = I + 2A/(t+1)
+
+半正定，对角为一，行和为 t。取 Gram 单位向量，它们的和归一化为 h，各向量在 h 上的投影为 1/√t。给新增的 b 点取一组正交单位向量，使其和为 √b h，扩大空间即可。新增点的投影严格更大。
+
+非邻异点对应正交向量。对任何独立集，各点投影的平方和至多一。因此 a₁ = b。两份取张量积，得到 a₂ ≤ q，若取等，选中的每对都必须只用原 Paley 点。取非平方元 λ，所有 (x,λx) 构成 q 点码，故等号可达。
+
+现在固定任一 q 点码。它的张量向量组正交，h ⊗ h 在每个向量上的投影为 1/t，平方和恰为一。故 h ⊗ h 等于这些向量之和除以 t。记行和向量为 u，与任一原点向量和 h 的张量积取内积，得 Mu = t1。逐行乘以 t+1，
+
+> (t+1)uᵢ + 2(Au)ᵢ = q+t。
+
+u 与 Au 都是整数向量，t 无理，故每个 uᵢ = 1。列和同理。所有最大码在原点上都是置换矩阵，新增行列全零，稳定秩恰为 q。可是 g₁ = q/b² → 1。最小例 q = 5 时，g₁ = 5/4 而稳定秩为五。
+
+这里变化的是图。它排除了仅由增益接近一就统一保证存在低秩最优码的推断，未给出固定七边形沿全部块长的秩下界。稳定秩使用[通常的矩阵定义](https://arxiv.org/pdf/1501.01571#page=30)，Paley 图的自补构造和正交表示沿用经典方法。
+
+[回到卷一 33](#vol1-33) · [研究目录](./README.md)
+
+<a id="vol1-35"></a>
+
+## 35　共同实现的秩检验与七边形的消耗上界
+
+**摘要**　固定一条提示中每种左串要搭配多少种右串。检验者可以任选底域、块维数和辅助图，逐项比较拟合矩阵的最小秩。七边形从五份起，一大类重数表通过所有这些比较。即使再要求指数多行的相容边际，由此得到的消耗率上界之和仍必然发散。另有一族图，检验给出的最优点数完全正确，却不能按指定重数交付。
+
+### 35.1　所有副本共用一份映射
+
+延续[第 27 篇](#vol1-27)。左、右混淆图为 X、Y。指定一张非负整数表 m，左行 x 要搭配 mₓ 个不同的右串。将 X 的补图每个点 x 换成 mₓ 个独立副本，原有边换成完全二部连接，记为 D。只讨论非零表，零表可直接交付。
+
+表能实现，等价于能把 D 的顶点映到 Y，使每对不同非邻点都映为不同非邻点。因为这样的点对恰来自同一行或相邻两行。给定任一辅助图 Z，对映射再配以 Z 上的恒等映射，仍保持这个性质。
+
+固定底域和正整数 d。记 H<sub>d</sub>(P) 为图 P 的拟合块矩阵的最小秩。每点对应一个 d 阶单位对角块，非邻异点对应零块，其余块自由。把目标图的矩阵按映射抽取或重复块行、块列，秩不会增大。因此真实交付要求
+
+> H<sub>d</sub>(D ⊠ Z) ≤ H<sub>d</sub>(Y ⊠ Z)　　　　　(1)
+
+对所有底域、正整数 d 和非空有限简单图 Z 成立。各次可取不同的最佳矩阵。没有要求它们由同一份映射给出。
+
+**与独立数比较的区别。** 若把 (1) 的两端改为独立数，要求每个 Z 都通过，恰好是要求 m 落在所有真实重数表的凸包内。这是[相对分数打包的线性规划刻画](https://arxiv.org/pdf/2307.06155#page=10)在这里的表述。可直接核对。
+
+- 给任一非零非负整数权 w。将 X 每行换为 wₓ 个独立副本，原边展开为完全二部连接，得到 Z。把 D 和 Z 的同一行副本全部两两配对，得到大小 m·w 的独立集。Y ⊠ Z 中的独立数恰为最大 s·w，其中 s 为真实表。每行保留副本中最大的右串集即可达到上界，复制该选取可反向达到。因此 m 通过全部线性比较。真实表逐项减小仍可行，其凸包也如此。若 m 在凸包外，严格分离的权可去掉负项，再用有理数逼近、清分母，得矛盾。
+- 反过来，取 D ⊠ Z 的任一独立集。令 wₓ 为它在 x 的各副本上最大的 Z 纤维大小，空行为零。总量至多 m·w，由凸包条件可取真实表 s 使 s·w ≥ m·w。每行将实现 s 的右串集与该行的一个最大纤维作直积，空副本行略去。相邻行靠右串分开，非邻行靠纤维分开，得到 Y ⊠ Z 中大小 s·w 的独立集。
+
+若能直接检验全部这些独立数比较，总量自然不可能超过真实最优。不过检验本身会遇到原来的优化问题。下面只把秩比较加入已有的局部要求。
+
+例如[定理 86](#vol1-31)的 1554 点图取 X = Y 为其 n 次强幂，实数域 H₁(X) = 96ⁿ。只用一次 Z 为单点、d = 1 的比较，就能将表的总和压到 96<sup>2n</sup>。因为每个副本与自己的行配对在 X ⊠ D 中独立，取拟合矩阵的张量积即可。此处真实码能达到上界。
+
+### 35.2　七边形上不被秩比较排除的表
+
+**定理 93　同时通过全部秩比较的有限构造。** 取 X = Y = C₇<sup>⊠n</sup>，c = ϑ(C₇)。若 n ≥ 5 且每行 mₓ ≤ ⌈(c²/7)ⁿ⌉，则式 (1) 全部成立。
+
+**右端下界。** 对七圈做块拟合，设矩阵秩为 r，分解为内维 r 的两矩阵的乘积。令 Uᵢ 是右因子第 i 个块列的列空间。每个 Uᵢ 维数为 d，左因子的第 i 个块行在其上单射，且消去所有不同非邻点的空间。特别地，U₃、U₅ 和 U₀+U₁ 三者直和。故 dim(U₀∩U₁) ≥ 4d−r。同样 dim(U₁∩U₂) ≥ 4d−r。这两个交集在 U₁ 内不相交于非零向量，故 2(4d−r) ≤ d，得到 r ≥ 7d/2。
+
+在 C₇ ⊠ Z 上按七圈分大块。每个对角大块的秩至少为 H<sub>d</sub>(Z)，各选等于该阶的可逆子矩阵，局部行变换使其成为单位阵。非邻大零块保持。反复使用得
+
+> H<sub>d</sub>(X ⊠ Z) ≥ (7/2)ⁿ H<sub>d</sub>(Z)。
+
+这是 [Bukh 与 Cox 的分数 Haemers 界定理 3 和命题 4](https://arxiv.org/pdf/1802.00476#page=2)的块矩阵论证，保留了 Z 的指定块维数。
+
+**左端构造。** 令 u = 3.3177²/7，M = ⌈uⁿ⌉。由 30.4，M 足够。给 X 每个顶点分配 M 个不同颜色，相邻点不共色。每行按需要取其中不同的颜色给各副本。D 中同色副本构成团，按颜色分块填全一矩阵就有秩至多为颜色数的标量拟合矩阵。再与 Z 的最优 d 维矩阵取张量积。因此只需将颜色数控制在 ⌊(7/2)ⁿ⌋ 以内。
+
+写 n = 5r+2j+e，0 ≤ 2j+e &lt; 5，e 为零或一。
+
+- 每五位用 [33.4 的 343 点线性码](#vol1-33)的 49 个陪集着色。每两位用下节给出的五色表。前 5r+2j 位的积着色共有 L = 49ʳ5ʲ 种颜色。
+- 若 e = 0，各色复制 M 次。若 e = 1，先给最后一个七圈的每个顶点分配 LM 个颜色。再在每点把这些颜色分成 L 份，每种前缀颜色分得一份。相邻末位的调色板不交，末位相同时靠前缀区分。这样只对总需求取整一次。
+- 七圈每点要 b 色，用 ⌈7b/3⌉ 色即可。每三份用 {0,2,4} 的七个平移。还差一份用三色，差两份用五色。后者可依次用 {0,1}、{2,3}、{0,4}、{1,2}、{3,4}、{0,1}、{2,3}，首尾也不交。
+
+下节核五个初值。n 增加五时 M 至多变十倍，L 增至 49 倍，取整后总色数至多变 490 倍。预算至少变 525 倍。归纳完成。这里的五是构造保证的起点，未断言更短块必然失败。颜色可按坐标块、颜色序号和整数除法逐项计算。写出所有副本仍要支付与其规模相应的费用。
+
+### 35.3　有限复算与无穷尾项
+
+~~~python
+from fractions import Fraction as Q
+from itertools import product
+from math import ceil
+Z=range(7)
+paint=['0232414','3401032','0134241','3420102','1013234','2324010','1401323']
+assert all(paint[i][j]!=paint[(i+x)%7][(j+y)%7]
+           for i,j in product(Z,repeat=2) for x,y in product((-1,0,1),repeat=2)
+           if x or y)
+U=Q(33177**2,7*10**8)
+assert U**5<10 and (Q(20718,10000)*U)**5<367
+for n in range(5,10):
+    r,s=divmod(n,5)
+    j,u=divmod(s,2)
+    M=ceil(U**n)
+    b=49**r*5**j*M
+    k=(7*b+2)//3 if u else b
+    assert k<=7**n//2**n
+    print(n,M,b,k,7**n//2**n)
+~~~
+
+~~~text
+5 10 490 490 525
+6 16 784 1830 1838
+7 24 5880 5880 6433
+8 38 9310 21724 22518
+9 59 72275 72275 78815
+~~~
+
+各列为 n、M、LM、颜色数与可用上限。首个五色行以零开头。验证包含循环边界。
+
+在[第 27 篇](#vol1-27)定义的 T(n,q) 中加入式 (1) 的所有比较，所得上包记为 T⁺(n,q)。取 q = ⌊2.0718ⁿ⌋。定理 76 的平衡表满足定理 93 的逐行限制。上面最后一个含 367 的不等式保证，对充分大 n，按五份一组的真实码足供每张局部名单作无放回分配。因此
+
+> T⁺(n,q)/c<sup>2n</sup> → 1。
+
+**推论 94　秩比较给出的消耗率上界不可求和。** 沿 34.1 从四份起的倍增链，取 Uₘ = T⁺(m,⌊2.0718ᵐ⌋)。则 ∑ rⱼ<sup>U</sup> 发散。
+
+若 Θ = c，真实消耗率之和已经发散。若 Θ &lt; c，则 Lₘ ≥ m log(c/Θ)，而
+
+> 1−rⱼ<sup>U</sup> = log(c<sup>2m</sup>/Uₘ)/(2Lₘ) → 0。
+
+所以这组检验无论在哪一种情形下都不能靠命题 91 的收敛方向证明严格改进。它并未排除对同一映射同时施加限制、要求全体矩阵共享条目，或直接利用真实码的支撑。
+
+**团覆盖法本身的能力。** 设 hₙ 为用 k = ⌊(7/2)ⁿ⌋ 色给 X 各点等量配色所能保证的最多颜色份数。则
+
+> hₙ ∼ k aₙ/7ⁿ，　lim hₙ<sup>1/n</sup> = Θ/2。
+
+每色至多覆盖 aₙ 个点。反向，将一个最大独立集独立均匀平移 k 次，每次给一个新色。固定点的覆盖数服从二项分布，均值 μ = k aₙ/7ⁿ，由 aₙ ≥ 3ⁿ 知 μ 指数增长。按二项下尾界，某点少于 (1−1/n)μ 的概率至多 exp(−μ/(2n²))。对所有 7ⁿ 点求和，充分大时小于一。这证明存在性。此处使用了最大独立集，不能由此低价算出容量。35.2 的显式着色避免了这个前提。
+
+### 35.4　数值最优与指定重数的分离
+
+**定理 95　达到最优总量而无法共同交付的表。** 每个奇数 k ≥ 15 都有一张 k² 点图 G。取 X = Y = G<sup>⊠n</sup>，n ≥ 1，K = kⁿ。每行要一个右串的表有以下性质。
+
+1. 表的总量 K² 等于真实两段最优。对每个 Z，X 和补图分别与 Z 强积后，独立数都等于 Kα(Z)，任意底域的 H<sub>d</sub> 都等于 KH<sub>d</sub>(Z)。
+2. 表通过第 31 篇的数值限制和所有至多 K 行的相容概率检验。若 qₙ 为首次被局部概率检验排除的行数，则 K &lt; qₙ ≤ (k+23)k<sup>n−1</sup>。
+3. 任何真实表都至少有 k<sup>n−1</sup> 行为空。若保持总量 K²，重数改动的绝对值之和至少为 2k<sup>n−1</sup>。
+
+**底图。** 取 [31.2 的 27 点图](#vol1-31)为 P。把 P 的补图、两个五圈、一个 k−14 点完全图四部分完全连接成核心 J，不同部分间全有边。J 有 k+23 点。对 P 的补图，独立集至多三点，恰可分九个独立集。按下标模六，先取六个 {aᵢ,bᵢ₊₁,c<sub>i,i+1</sub>}，余下 c 点用无序下标对分成 {02,14,35}、{03,15,24}、{04,13,25}。这些都是 P 中的三点团。
+
+故 J 每点要 b 色时，至少要
+
+> 9b + 2⌈5b/2⌉ + (k−14)b
+
+种颜色。b 奇时等于 kb+1，b = 2 时可用 2k 色，两个五圈各用五个非邻点对。
+
+把 J 分成 k 个团。P 的补图中，全部 a 点一团、全部 b 点一团，c 点按较小下标分成五团。每个五圈分三团。完全图部分逐点单列，最后再加一个空团。逐团补到 k 点，新增点只和本团其余点相邻，所得即 G。各团都有新增点。各取一个即得 k 点独立集。核心的二重着色可延拓，每团未用颜色恰够两两配给新点。
+
+**数值检验。** G 的补图在任意域有秩至多 k 的标量拟合矩阵。先在 J 的补图上做。它是 P、两个五圈和 k−14 个孤点的不交并。P 用 31.2 的整数矩阵 I−A，所有八阶子式在整数上为零，换底域仍为零。五圈各用三个团覆盖，故总秩至多 7+6+k−14 = k−1。分解矩阵并把内维补至 k。对每一团，原有各点对应的行、列向量已互为双正交组，分别补成对偶基。涉及新增点且跨团的项在补图上自由。
+
+对 X，团分割取直积，得到 K 个大小为 K 的团和 K 点独立集。对 X 的补图，G 的补图的 n 次强幂是其子图，故上述拟合矩阵取张量积即可。又有 X 中一个 K 点团给出的 K 点独立集。两图都可用秩 K 的矩阵拟合。与 Z 强积后，取张量积给出秩上界，限制到 K 个独立点得块对角下界。
+
+X 的补图还可以用 G 的二重着色取直积得到总权 K 的分数团覆盖，每种色元组权重 1/2ⁿ。X 本身已有整覆盖。故两图的 Lovász 数均为 K，与 Z 强积后的独立数均为 Kα(Z)，因为每个团上至多容纳 α(Z) 个输入对。全一表对应 D 为 X 的补图，满足所需比较。独立集直积给出真实最优 K²。至多 K 行时，在右侧 K 点独立集中均匀无放回分配，边际一致。
+
+**交付矛盾。** 将后 n−1 个坐标按团分割，得到 k<sup>n−1</sup> 个互不交的团 Q，每个大小 b = k<sup>n−1</sup>。包括 n = 1 时的空串单点。每个 J × Q 都不可能各行非空。否则每行取一份右串，标上该右串所在的右侧团编号。相邻左行的标号不同，这便用 K 色给 J 的每点分配了 b 色。但 b 为奇数，至少要 K+1 色。故只点名其中一个区域已可排除全一表，所有区域则各须空出一行。总量固定时，删去的单位还要在别处加回。这证明三项及 lim qₙ<sup>1/n</sup> = k。
+
+辅助图独立数比较与[相对分数打包理论](https://arxiv.org/pdf/2307.06155#page=10)相接。这里要求交付指定的整数表，即使所有这些数值比较都准确，也可能仍须改变许多行。最小参数 k = 15 时，底图有 225 点，核心 38 点，分成 15 个团，二重着色用 30 色。此反例用于区分交付与比较，不能据此判定七边形的容量。
+
+[回到卷一 34](#vol1-34) · [研究目录](./README.md)
+
+<a id="vol1-36"></a>
+
+## 36　七边形四次强幂的截面密度与共同延拓
+
+**摘要**　四个位置都靠私人线索辨认。一条提示单独在一个仿射超平面内可以容纳 98 点。若整条提示能容纳 112 点，任一超平面中却至多有 84 点。证明用两种不同的重复计数，既要计算同一份码在每块中能放多少点，也要计算每一点被用过多少次。
+
+### 36.1　成对平移留下的奇数缺额
+
+沿[第 32 篇](#vol1-32)，C 为模七四元组的独立集，不同点若每个坐标都相等或在七圈上相邻就混淆。取任意仿射超平面 H，平移令它经过原点。
+
+**定理 96　截面与全码的联合限制。** 按 32.3 将法向归并为十二型。对二元角中有四个同值的十型，|C ∩ H| ≤ 84。余下两型都满足
+
+> |C| + |C ∩ H| ≤ 196。
+
+因而 112 点码在每个超平面之外至少有 28 点。
+
+**四点团与奇偶性。** 对前十型，把四个同值角平移到 H，得到团 {a,b,c,d}。令 L 为 b−a、d−c 张成的线性空间。它在 H 内的余维至少为一。设 I = C ∩ H，团沿 t 平移后未被 I 占用的名额为 e(t)，取零或一。对任一 L 的陪集 K，
+
+> ∑<sub>t∈K</sub> e(t) = |L| − 2|I ∩ (K+a)| − 2|I ∩ (K+c)|。
+
+右侧为非负奇数。至少七个陪集各缺一个名额，故 343−4|I| ≥ 7。单用总和非负只能给出 85。
+
+### 36.2　两种面内计两次的覆盖
+
+**法向 (1,1,2,3)。** 记 s = x+y+2z+3w，面内 s = 0。对每个 j,k 取一块
+
+> z ∈ {j,j+1}，　w ∈ {k,k+1}，　x+y ∈ {r,r+1}，　r = −3−2j−3k。
+
+在块内，后两位不能提供分离。前两位的十四个位置按 (i,r−i)、(i,r+1−i) 交替排列，i 依次取七个值。循环距离一或二的两点都混淆，故每块至多取 ⌊14/3⌋ = 4 点。
+
+块内 s = −3+a+2b+3c，a,b,c 各取零或一。八个结果中零出现两次，其他余类各一次。对固定点，每个相符的选择唯一给出块号 j = z−b、k = w−c。因此 49 个块的交数之和就是 |C|+|C ∩ H|，至多为 196。
+
+**法向 (1,1,1,3)。** 改记 s = x+y+z+3w，对每个 j 取一块
+
+> w ∈ {j,j+1}，　x+y+z+3j ∈ {0,−1,−2,−3}。
+
+给定一点，j = w 和 j = w−1 分别要求 s 落在 {0,−1,−2,−3} 与 {0,1,2,3}。仍是面内点计两次，其余一次。删去 w 后投影单射且独立，平移后只需证明三维中和式为 0、1、2、3 的四层总共至多取 28 点。于是七块求和仍给 196。
+
+### 36.3　四个连续和式层恰能容纳二十八点
+
+**达到。** 只用和式 s = 0、3 两层。各层取 x+2y−s/3 属于 {0,3} 的点，各十四个。按普通整数取 s/3 为零或一。同层的非零混淆差使 x+2y 改变 ±1 或 ±2。跨层若混淆，三个坐标必须都增加一，x+2y 改变三，也被选取条件排除。
+
+**上界。** 按和式 {0,1} 与 {2,3} 分成两半。若某半至少十五点，同时取负并平移可令它为前半。固定 x，对每个 y 最多选择一项，用 0、1、2 表示和式零、和式一、空置。枚举行内独立的三进制行和全部相邻合法行对。平移使最多点的一行排首，再沿 y 平移到该行最小的循环移位，并列都保留。
+
+给定首行，按还须补几行逆推最多可加点数，末行须接回首行。程序中的 −100 小于全部可能增量取负后的值。不可能达到十五点的前缀才被剪掉。固定完整前半后，把后半与它冲突的位置全部去掉。用团覆盖限制余下点数。若仍可能达到 28，按编号最小的选点分支，去掉它和它的全部邻点，再核余下所需数目。团数只用作上界。
+
+~~~python
+from itertools import product, combinations
+from functools import lru_cache
+from collections import Counter
+
+B = range(7)
+
+def near(P, Q):
+    return all((x-y) % 7 in (6, 0, 1) for x, y in zip(P, Q))
+
+def p(x, y, s):
+    return x, y, (s-x-y) % 7
+
+def row(x, d):
+    return tuple(p(x, y, a) for y, a in enumerate(d) if a < 2)
+
+def ok(R):
+    return all(not near(u, v) for u, v in combinations(R, 2))
+
+R = [d for d in product(range(3), repeat=7) if ok(row(0, d))]
+N = [[j for j, b in enumerate(R)
+      if all(not near(u, v)
+             for u in row(0, a) for v in row(1, b))]
+     for a in R]
+
+Y = [p(x, y, s) for s in (2, 3) for x in B for y in B]
+
+def nb(u):
+    return sum(1 << j for j, v in enumerate(Y) if near(u, v))
+
+G = list(map(nb, Y))
+
+def bound(m):
+    n = 0
+    while m:
+        r = m
+        n += 1
+        while r:
+            b = r & -r
+            m -= b
+            r &= m & G[b.bit_length()-1]
+    return n
+
+B0 = {(x, k): 0 for x in B for k in range(len(R))}
+for x, k in B0:
+    for u in row(x, R[k]):
+        B0[x, k] |= nb(u)
+
+def has(m, k):
+    if k == 0:
+        return True
+    while m and bound(m) >= k:
+        b = m & -m
+        m -= b
+        if has(m & ~G[b.bit_length()-1], k-1):
+            return True
+    return False
+
+cnt = Counter()
+rare = Counter()
+wt = [7-d.count(2) for d in R]
+
+for i, d in enumerate(R):
+    if any(d > d[j:]+d[:j] for j in B):
+        continue
+    A = [[k for k in J if wt[k] <= wt[i]] for J in N]
+
+    @lru_cache(None)
+    def F(j, n):
+        if not n:
+            return 0 if i in A[j] else -100
+        return max((wt[k]+F(k, n-1) for k in A[j]), default=-100)
+
+    def visit(j, T, z):
+        if z+F(j, 7-len(T)) < 15:
+            return
+        if len(T) < 7:
+            for k in A[j]:
+                visit(k, T+(k,), z+wt[k])
+            return
+        m = (1 << 98)-1
+        for x, k in enumerate(T):
+            m &= ~B0[x, k]
+        b = bound(m)
+        cnt[z, b] += 1
+        if z+b >= 28:
+            rare[z, b] += 1
+            assert not has(m, 28-z)
+
+    visit(i, (i,), wt[i])
+
+assert set(z for z,b in cnt)=={15,16}
+T=[p(x,y,s) for x,y in product(B,repeat=2) for s in (0,3)
+   if (x+2*y-s//3)%7 in (0,3)]
+assert len(T)==28 and ok(T)
+print(len(R),sum(map(len,N)))
+print([(j, sum(v for (u, b), v in cnt.items() if u == j))
+       for j in (15, 16)])
+print(sorted(rare.items()))
+
+for t in (1,2):
+    A=Counter()
+    for x,y,z,w in product(B,repeat=4):
+        s=(x+y+t*z+3*w)%7
+        if t==1:
+            h=sum((w-j)%7 in (0,1) and (x+y+z+3*j)%7 in (0,6,5,4)
+                  for j in B)
+        else:
+            h=sum((z-j)%7 in (0,1) and (w-k)%7 in (0,1)
+                  and (x+y+3+2*j+3*k)%7 in (0,1)
+                  for j,k in product(B,repeat=2))
+        assert h==1+(s==0)
+        A[h]+=1
+    print(t,sorted(A.items()))
+~~~
+
+~~~text
+211 3095
+[(15, 23908), (16, 78)]
+[((15, 13), 116), ((15, 14), 2)]
+1 [(1, 2058), (2, 343)]
+2 [(1, 2058), (2, 343)]
+~~~
+
+前两行给出合法行、相邻行对和归并后前半布置数。第三行的键为前半点数与后半贪心得到的团数。须分支的 118 项全部不能达到 28。程序同时核一个 28 点构造，并逐点核对两型覆盖重数。故恰取 28 点时两半各有十四点。若 112 点码在后一型的面内恰取 84 点，七块都要同时满足这个条件。
+
+[O’Neill 等对四次幂的外部上界](https://charlesponeill.com/maths-releases/seven-cycle-five/seven-cycle-five.pdf)排除了 113 点。这里尚未排除在各方向上都足够分散的 112 点码。下一篇改用与截面密度无关的限制。
+
+[回到卷一 35](#vol1-35) · [研究目录](./README.md)
+
+<a id="vol1-37"></a>
+
+## 37　混合奇圈的共同原像与七边形的连续三带限制
+
+**摘要**　将四个七圈中一个换成五圈，一条零错误提示至多容纳 77 个输入。把三个连续七圈层压到一层，就能把这个上界带回原博弈。若原码有 112 点，任意三个连续层的投影并至少有 35 点。由此还能把第 32 篇中七条带不能同时出现的限制加强到连续三条。
+
+### 37.1　五圈与两个七圈的最大投影
+
+每个位置的私人线索仍是一条含真实值的圈边。把第一个位置改为五圈，相应的三维和四维混淆图记为
+
+> Y = C₅ ⊠ C₇ ⊠ C₇，　Z = Y ⊠ C₇。
+
+**定理 97　混合强积上界。** α(Y) = 23，α(Z) ≤ 77。三维数值见[奇圈强积的已有结果及其回顾，第 5 节](https://users.fmf.uni-lj.si/klavzar/preprints/vesel-dam-2003.pdf#page=9)。按该节开头的参数，第三个圈长 2k+1，取 k = 3 就有 7k+2 = 23。这里重新生成全部具名最大投影，以便核四维的共同实现。
+
+取 Y 中的 23 点。沿五圈检查相邻两层组成的带，五带点数之和为 46。删去五圈坐标后，每带都是二维七圈码。每两相邻行合计至多三点，故每带至多十点，至少一带恰为十点。按 32.2，二维十点码共 980 张，在平移、逐轴反射和交换坐标下有三个代表。
+
+固定一个代表，拆为五圈第零、一层 A、B。反射可以互换两层，共 512 种拆分。记可以与 B、A 共用一条带的单点位置分别为 P、Q，即避开相应闭邻域的点。P 与 Q 不交，否则原二维码还能加一点。
+
+余下三层依次为第二、三、四层。第二层只能取 P，第四层只能取 Q，三层的投影因此没有重复。在二维图中只删掉 P 与 Q 之间的边，余下十三点必须独立。反过来，给定这种独立集，可将属于 P、Q 的点分别放到第二、四层，其余放第三层。程序还检查了每个落在 P 或 Q 的已选点都与另一已选点在原二维图中混淆，故无法改放第三层，层号唯一。
+
+对三个代表，全部拆分下分别找到 1、1、0 个十三点集。若能有十四点，同一拆分下已会出现十四个十三点子集。故三维数值确定，恢复所有标号得到 7840 张最大码。
+
+### 37.2　六份投影的交叉条件与共同原像
+
+若 Z 中能取 78 点，沿任一七圈轴，第 i 带投影大小至多 23。记 dᵢ 为距 23 的缺额，hᵢ 为第 i 层点数。由相邻和得
+
+> ∑ dᵢ = 5，　hᵢ = 9+dᵢ₊₁+dᵢ₊₃+dᵢ₊₅ ≥ 9。
+
+故每条七圈轴至少有两张 23 点满带。同轴相邻满带投影至少交九点。对于异轴两带，各自限制在另一带的两层，再删去该坐标，得到的投影必须相同。这是 [O’Neill 等引理 8](https://charlesponeill.com/maths-releases/seven-cycle-five/seven-cycle-five.pdf#page=7)的交叉条件。
+
+在每条七圈轴上选两条满带。在三对起点中取循环距离最小的一对作为第一轴，平移反射令两起点为 0 和 d，1 ≤ d ≤ 3。余下三个坐标的对称性可把第一张投影化成 37.1 的两种代表之一。其余五张按真实标号枚举。先按第一轴的两张投影查表，得到另两轴上每个可能起点的候选。再检查剩下的异轴交叉、同轴间距及交数。
+
+全部交叉通过的仅有三组。对每组重新遍历 5 · 7³ 个四元组。若它落在某条选定带内，删去该带的轴后必须出现于其投影。六张投影共有 138 项要求，给每项列出仍可能的原像，每项最多两个。取候选最少的未满足项，逐个试原像。每选一个原像，一并划掉它已满足的所有项，再从其余名单删除与它混淆的点。若划空全部要求就找到共同实现，若某名单为空则该分支失败。三组都失败，故 78 点不可能。即使单张投影都最优，全部交叉相等仍不够。
+
+### 37.3　混合圈的有限证书
+
+程序用第 7i+j 位表示二维位置 (i,j)，五个平面从低到高排列。十三点枚举中的 dec 每次把余点分成团。若还要 k 点，全部选择不可能落在前 k−1 个团中。按选中点所在的最后一个团、该团中被选的点分支。这与 36.3 的排除理由相同。
+
+~~~python
+from itertools import product, combinations
+from collections import Counter, defaultdict
+
+R = range(7)
+
+def bits(I):
+    return sum(1 << i for i in I)
+
+def elems(A):
+    while A:
+        yield (A & -A).bit_length()-1
+        A &= A-1
+
+def far(x, y):
+    return (x-y) % 7 in (2,3,4,5)
+
+def rows(p, L=()):
+    if len(L) == 7:
+        if all(far(a,b) for a in L[-1] for b in L[0]):
+            yield bits(7*i+j for i,X in enumerate(L) for j in X)
+        return
+    for X in combinations(R, p[len(L)]):
+        if not all(far(a,b) for a,b in combinations(X,2)):
+            continue
+        if not L or all(far(a,b) for a in L[-1] for b in X):
+            yield from rows(p, L+(X,))
+
+p = (1,1,2,1,2,1,2)
+W = [s for i in R for s in rows(p[i:]+p[:i])]
+assert len(set(W)) == len(W) == 980
+
+P = list(product(R,R))
+nb = [bits(7*((x+i)%7)+(y+j)%7
+           for i,j in product((-1,0,1),repeat=2))
+      for x,y in P]
+U = (1 << 49)-1
+
+def mover(A):
+    for r,s,t,u,v in product(R,R,(1,-1),(1,-1),range(2)):
+        yield bits(7*((r+t*P[i][v])%7)+(s+u*P[i][1-v])%7
+                   for i in elems(A))
+
+L = set(W)
+reps = []
+while L:
+    A = min(L)
+    reps.append(A)
+    L -= set(mover(A))
+
+def allow(S):
+    m = U
+    for i in elems(S):
+        m &= ~nb[i]
+    return m
+
+def dec(m,k,p=0):
+    global calls
+    calls += 1
+    if not k:
+        yield p
+        return
+    if m.bit_count() < k:
+        return
+    groups = []
+    h = m
+    while h:
+        t = h
+        a = 0
+        while t:
+            b = t & -t
+            a |= b
+            h -= b
+            t &= h & c[b.bit_length()-1]
+        groups.append(a)
+    while len(groups) >= k:
+        a = groups.pop()
+        while a:
+            b = a & -a
+            a -= b
+            m -= b
+            yield from dec(m & ~c[b.bit_length()-1], k-1, p|b)
+
+calls = 0
+atlas = []
+print(reps)
+
+for W0 in reps:
+    Z = []
+    n = 0
+    A = W0
+    while A:
+        B = A
+        A = (A-1) & W0
+        if B < (W0 ^ B):
+            continue
+        P0 = allow(B)
+        Q0 = allow(W0 ^ B)
+        assert not P0 & Q0
+
+        c = [v & ~(Q0 if P0 >> i & 1
+                   else P0 if Q0 >> i & 1 else 0)
+             for i,v in enumerate(nb)]
+        n += 1
+        for a in dec(U,13):
+            Z.append(a)
+            p = a & P0
+            q = a & Q0
+            assert all(nb[i] & a & ~(1 << i)
+                       for i in elems(p|q))
+            X = (W0 ^ B, B, p, a ^ p ^ q, q)
+            for i in range(5):
+                assert X[i-1] & allow(X[i]) == X[i-1]
+            assert all(not ((mask & ~(1 << j)) & nb[j])
+                       for mask in X for j in elems(mask))
+            atlas.append(X)
+    assert n==512 and len(Z)<=1
+    print(n,len(Z))
+
+def orbit(X):
+    for Y in zip(*(mover(v) for v in X)):
+        for i in range(5):
+            for k in (1,-1):
+                yield sum(Y[(i+k*j)%5] << (49*j)
+                          for j in range(5))
+
+V = set(v for X in atlas for v in orbit(X))
+assert len(atlas)==2 and len(V)==7840
+print(calls,len(V))
+
+def cuts(v):
+    K = [0]*14
+    for i in elems(v):
+        for a in (0,1):
+            j = P[i%49][a]
+            b = 1 << (7*(i//49)+P[i%49][1-a])
+            K[7*a+j] |= b
+            K[7*a+(j-1)%7] |= b
+    return K
+
+D = {v: cuts(v) for v in V}
+
+def finish(arr):
+    F={}
+    for l,g in enumerate(arr):
+        for s,u in g:
+            F[l,s]={ (j//49,*P[j%49]) for j in elems(u)}
+    def hit(v,i,t):
+        return (v[i+1]-t)%7 in (0,1)
+    def proj(v,i):
+        return v[:i+1]+v[i+2:]
+    cand={v for v in product(range(5),R,R,R) if
+          all(not hit(v,i,t) or proj(v,i) in d for (i,t),d in F.items())}
+    rows=[{v for v in cand if hit(v,i,t) and proj(v,i)==w}
+           for (i,t),d in F.items() for w in d]
+    assert all(rows) and len(rows)==138
+    def rec(W):
+        if not W:return True
+        L=min(W,key=len)
+        for x in L:
+            if rec([{v for v in r if any(1<(p-q)%m<m-1 for p,q,m in zip(v,x,(5,7,7,7)))} for r in W if x not in r]):return True
+        return False
+    assert not rec(rows)
+    print('closed',len(rows),len(set.union(*rows)))
+def check(d):
+    M = defaultdict(list)
+    for v in sorted(V):
+        M[D[v][0],D[v][d]].append(v)
+
+    for X in atlas:
+        p = next(orbit(X))
+        T = Counter()
+        for q in sorted(V):
+            if d == 1 and (p&q).bit_count() < 9:
+                continue
+            L = [(j,M[D[p][j],D[q][j]]) for j in R
+                 if (D[p][j],D[q][j]) in M]
+            if len(L) < 2:
+                continue
+            K = [(j,M[D[p][j+7],D[q][j+7]]) for j in R
+                 if (D[p][j+7],D[q][j+7]) in M]
+            if len(K) < 2:
+                continue
+
+            T[0] += 1
+            for ((a,A),(b,B)),((h,H),(k,K0)) in product(
+                    combinations(L,2),combinations(K,2)):
+                x = min(b-a,7+a-b)
+                y = min(k-h,7+h-k)
+                if d > x or d > y:
+                    continue
+                for u in A:
+                    for v in B:
+                        if x == 1 and (u&v).bit_count() < 9:
+                            continue
+                        left = [w for w in H
+                                if D[u][7+h] == D[w][7+a]
+                                and D[v][7+h] == D[w][7+b]]
+                        if not left:
+                            continue
+                        for t in K0:
+                            if D[u][7+k] != D[t][7+a]:
+                                continue
+                            if D[v][7+k] != D[t][7+b]:
+                                continue
+                            for w in left:
+                                if y == 1 and (w&t).bit_count() < 9:
+                                    continue
+                                T[d,x,y] += 1
+                                finish([[(0,p),(d,q)],
+                                        [(a,u),(b,v)],
+                                        [(h,w),(k,t)]])
+        print(d,T.pop(0,0),sorted(T.items()))
+
+for d in (1,2,3):
+    check(d)
+~~~
+
+~~~text
+[4540058566952, 4556965150888, 4556965675304]
+512 1
+512 1
+512 0
+52460 7840
+1 4 []
+1 7 []
+2 235 []
+closed 138 94
+closed 138 94
+2 214 [((2, 2, 3), 2)]
+closed 138 88
+3 217 [((3, 3, 3), 1)]
+3 233 []
+~~~
+
+开头列二维代表、各自拆分数及解数，再列递归调用数和三维目录大小。以后按 d 和两种首图顺序，列 d、允许另两轴各取至少两个起点的第二图数量、完整交叉后的距离三元组及计数。每条 closed 行给出已排除的投影要求数及候选原像并集大小。程序同时检查每条要求单独仍有解。
+
+### 37.4　缩短一个圈的费用
+
+**推论 98　连续三层的投影并。** 回到四个七圈。选任一轴，记第 i 层的三维投影为 Lᵢ，相邻带 Wᵢ = Lᵢ ∪ Lᵢ₊₁。对每个 i，
+
+> |C| ≤ 77 + |Lᵢ ∪ Lᵢ₊₁ ∪ Lᵢ₊₂|。
+
+把三层合为一层，仅保留 Lᵢ ∩ Lᵢ₊₂。它对外侧两邻层均合法，余下四层照旧，因此得到 Z 中的独立集。相邻层投影不交，恰好损失三层投影并的大小。于是 112 点时 |Wᵢ ∪ Wᵢ₊₁| ≥ 35。无满带的轴上每层十六点，故 |Lᵢ ∩ Lᵢ₊₂| ≤ 13。
+
+另可直接删去第 i、i+1 层，将剩余五层首尾接合。唯一新冲突在第 i−1、i+2 层之间。按投影相等或混淆连成二分图，删掉一份最小点覆盖即可。由二分图匹配定理，112 点时此图须有至少 35−|Wᵢ| 条互不共端点的边。若预先固定四个连续层，任何同时避开两端层闭邻域的三维独立集都可作第五层，合计也不能超过 77。
+
+### 37.5　连续三条特殊带的排除
+
+称一条带特殊，若投影恰有 32 点，且另外三条轴的层形分别为 (5,5,5,5,4,4,4) 的循环移位。
+
+**命题 99　特殊带的局部限制。** 若有连续三条特殊带 V、U、W，原码至多 109 点。若 V、W 都不同于 U，上界降为 107 点。
+
+相邻两带相同的情形用推论 98 即可。否则，记相应的四层为 L₀、L₁、L₂、L₃。有 U ⊆ V ∪ W，且
+
+> U ∖ W ⊆ L₁ ⊆ U ∩ V，　L₂ = U ∖ L₁，　L₀ = V ∖ L₁，　L₃ = W ∖ L₂。
+
+四层合计 64 点。由[第 32 篇](#vol1-32)的 80 张归一目录，按横轴反射、置换归并中间带为三类。相邻带恢复全部平移，包括零相位。不同带与 U 最多交 23 点，故要合盖 U 的每张至少与它交九点。实际有六个有序邻带对、384 个四层候选。
+
+余下三层按第六、五、四层排列。第一层要避开 L₀，最后一层要避开 L₃。固定横轴的相邻两个值，在此带内删去该横轴，首尾的允许位置成为二维集合 p、q。方向可交换。首层选独立集 S ⊆ p 后，余两层的并必须是二维独立集，且只能出现在
+
+> q ∪ (全平面 ∖ S 的闭邻域)。
+
+对任一允许区域 M，把每两相邻行合并成一条七圈，求允许列并中的独立数，七项之和除二下取整得上界 upper(M)。程序枚举 S，每次可加点数不超过余下位置的 upper，余两层的允许域只会缩小。故两个上界加上已选点数若不超过当前记录，可以停止该分支。初值十由 S 为空时的整平面上界给出。记录的是上界表达式的最大值，无需每项可达。
+
+取 32.2 代码从开头至调用 search 的主程序行，保留该行，在首次出现 H=defaultdict(list) 之前接下段。仍用 CPython 3.11 并开启断言。
+
+~~~python
+from itertools import permutations
+
+rep = []
+seen = set()
+for u in sorted(Z):
+    if u in seen:
+        continue
+    rep.append(u)
+    for r in product((1,-1), repeat=3):
+        for p in permutations(range(3)):
+            v = bits(at(*(xyz[j][i] if k == 1 else 3-xyz[j][i]
+                           for i,k in zip(p,r)))
+                     for j in elems(u))
+            assert v in Z
+            seen.add(v)
+print(len(Z),len(rep))
+
+V = []
+for d in product(R, repeat=3):
+    m = [at(x+d[0],y+d[1],z+d[2]) for x,y,z in xyz]
+    for w in Z:
+        V.append(bits(m[i] for i in elems(w)))
+
+G = [x | (1 << i) for i,x in enumerate(bad)]
+
+def free(T):
+    S = (1 << 343)-1
+    for i in elems(T):
+        S &= ~G[i]
+    return S
+
+def cases():
+    for u in rep:
+        assert max((u&v).bit_count() for v in V if u!=v)<=23
+        A = [v for v in V if u != v and (u&v).bit_count() >= 9]
+        print(len(A),
+              max((u&v).bit_count() for v in A),
+              sum(not u & ~(v|w) for v,w in product(A,A)))
+        for v,w in product(A,A):
+            if u & ~(v|w):
+                continue
+            common = list(elems(u&v&w))
+            for k in range(len(common)+1):
+                for J in combinations(common,k):
+                    X = (u & ~w) | bits(J)
+                    Y = u ^ X
+                    yield free(v ^ X), free(w ^ Y), X.bit_count()
+
+def cut(A,j):
+    return bits({7*t[1]+t[2] for t in (xyz[r] for r in elems(A))
+                 if (t[0]-j)%7 < 2})
+
+nb2 = [bits(7*((a+i)%7)+(b+j)%7
+            for i,j in product((-1,0,1),repeat=2))
+       for a,b in product(R,R)]
+
+F = [max(len(I)
+         for d in range(4)
+         for I in combinations(R,d)
+         if all(m >> i & 1 for i in I)
+         and all((i-j)%7 not in (0,1,6)
+                 for i,j in combinations(I,2)))
+     for m in range(128)]
+
+def upper(m):
+    rows = [(m >> (7*i)) & 127 for i in R]
+    return sum(F[rows[i-1] | rows[i]] for i in R)//2
+
+def opt(p,q):
+    if p.bit_count() > q.bit_count():
+        p,q = q,p
+    r = 10
+
+    def go(p,n,m):
+        nonlocal r
+        if n+upper(p)+upper(m) <= r:
+            return
+        r = max(r,n+upper(m))
+        while p:
+            b = p & -p
+            p -= b
+            N = nb2[b.bit_length()-1]
+            go(p & ~N,n+1,(m & ~N)|q)
+
+    go(p,0,(1 << 49)-1)
+    return r
+
+K = Counter()
+for p,q,r in cases():
+    value = sum(opt(cut(p,j),cut(q,j)) for j in R)
+    K[r,value] += 1
+
+print({r:(sum(K[u,x] for u,x in K if u == r),
+          max(x for u,x in K if u == r))
+       for r in range(9,24) if any(u == r for u,x in K)})
+~~~
+
+~~~text
+80 3
+457 23 0
+502 23 0
+454 22 6
+{12: (3, 83), 13: (18, 86), 14: (48, 87), 15: (78, 87), 16: (90, 86), 17: (78, 87), 18: (48, 87), 19: (18, 86), 20: (3, 83)}
+~~~
+
+输出给目录和代表数、各类的邻带数与最大交集及合盖对数。最后按 L₁ 的点数列候选数与七个横带的上界和。最大为 87，每个余下点恰被计两次，故合计至多 64+⌊87/2⌋ = 107。
+
+这条限制也用于其余位置有满带的轴。尚未排尽没有连续三条特殊带的布局。112 点的全域排除仍然开放。
+
+[回到卷一 36](#vol1-36) · [研究目录](./README.md)
+
+<a id="vol1-38"></a>
+
+## 38　极小增广的严格扩张与仿射删除域的容错
+
+**摘要**　回到一条提示已经容纳 367 个五元组的博弈。允许自由舍弃第 33 篇指定的那 25 个旧点，还可舍弃一个仿射超平面中的任意旧点。第 33 篇证明这还不够。现在再放开面外任意一个旧点，仍不能多容纳一个输入。证明把极小增广的经典匹配判据用在每一批可能共同加入的点上。
+
+### 38.1　极小增广与删除一个新点后的匹配
+
+令 R 为任一有限简单混淆图中的独立集。取非空独立外点集 Y，令 D = N<sub>R</sub>(Y) 为它在 R 上的全部邻点。删 D 加 Y，净增 |Y|−|D|。包含极小指净增为正且任何真子集都不能净增。
+
+**命题 100　极小增广的经典判据。** 下列三项等价。
+
+1. Y 是包含极小的正增广。
+2. |Y| = |D|+1，且对每个非空 U ⊆ D，|N<sub>Y</sub>(U)| ≥ |U|+1。
+3. 从 Y 中任删一点，余下新点与原先整个 D 之间都有完美匹配。
+
+这对应 [Lozin 与 Milanič 的极小增广图判据，见 Dąbrowski 等第 3 节及所引文献 9](https://arxiv.org/pdf/1410.8774#page=4)。[关于 367 点码的公开讨论](https://einsteinarena.com/problems/shannon-capacity-c7-5/threads/262)也用到严格扩张。
+
+**证明。** 若净增至少二，删去任一新点仍可净增。若某个非空 U 只有至多 |U| 个邻点，去掉这些新点，新邻域缩到 D ∖ U 内，仍可净增。因 U 中每点都有邻点，这确实缩小了 Y。由此得第二项。删一新点后，旧侧每个子集仍至少有同样多的邻点，两侧等大，用 Hall 定理得第三项。反之，完美匹配给出两侧大小关系。任何真子集都避开某个被删的新点，限制该匹配就知它不能净增。
+
+D 为空时恰为一个孤立于 R 的外点，空匹配可用。其余情形必连通，每个含旧点的分量至少多一个新点，孤立新点也独占一份增量。连通和相差一并不充分，例如旧点 a、b 分别只接新点 u 和接新点 u、v、w，则 {v,w} 已可净增。
+
+**提取。** 已有一组净增的新点时，求一次最大匹配，从一个未匹配新点沿新到旧的邻接边和旧到新的匹配边交替搜索。可达旧点必已匹配，否则存在增广路。可达区只有起点这个新点未配。对任一可达新点，翻转到它的交替路径就能使它成为未配点。由第三项，可达新点给出极小增广。匹配之后只需线性扫描相应的顶点和边。找到原来的独立外点组另需付费。
+
+**用于尚未完成的搜索。** 若已知非空集合 U 在最终极小增广的旧邻域内，就至少要有 |U|+1 个互不混淆的新邻点。覆盖所有仍可出现的新邻点只需 |U| 个团时可以排除。若只检查已加入的新点，可能把尚能扩大的候选删掉。例如一旧点接两互不混淆的新点，第一点单独不满足严格扩张，二点一起即可。
+
+### 38.2　面外再放开一个点
+
+取 [33.2](#vol1-33) 的 R 和 342 点子集 F，坐标与原编号完全相同。F 之外的旧点可以全部重排。新点可来自模七五维全空间。
+
+**定理 101　每个超平面外至少要舍弃两个核心点。** 对任一至少 368 点的独立集 C 和任一仿射超平面 H，
+
+> |(F ∖ C) ∖ H| ≥ 2。
+
+等价地，F ∖ C 去掉任一点后仍仿射张满五维。进而每个余维 j ≥ 1 的非空仿射子空间外至少有 j+1 个这样的点。否则把其中至多 j−1 个面外点并入该子空间取仿射包，仍能扩成一个只漏至多一点的超平面。
+
+**归并。** 定理 89 排除了没有面外舍弃点的情形。若只有一个，记为 i。使用下面的混淆图自同构
+
+> (a,b,c,d,e) ↦ (b+2,c−2,d+2,e−2,4−a)。
+
+它保持 F，程序核对其全部元素。故把 C、H 和 i 同时变换，可把 i 化到 35 个代表之一。这里不需要它保持整个 R。先变换，再与原来固定的 R 比较。
+
+**必须共同出现的点。** 变换后，从 C ∖ R 提取包含极小的正增广 Y。确实存在，因为其全部旧邻点都在 R ∖ C 中。若它未碰到 i，删邻点补入 Y 便与定理 89 矛盾。由命题 100，至少有两个互不混淆的新点同时邻接 i。每个新点的其他 F 邻点都要在同一 H 内。
+
+把 19607 个超平面编号。每个新点用一个位集记能容纳其余 F 邻点且不含 i 的面。对互不混淆的两点取交，再对点对取并。保留下来的每一对 (i,H)，其候选外点全集 V 恰由以下三类构成。
+
+- 无 F 邻点。
+- 有 F 邻点，且全部在 H 内。
+- 邻接 i，其他 F 邻点全在 H 内。
+
+**删除与覆盖。** 逐个旧点检查 V 中它的全部邻点。若这些邻点在每个坐标都没有同时使用两种相反的偏移，则它们和旧点同属一个二元立方体，构成团。这个旧点不可能出现在极小增广的旧邻域中，可以删掉它的全部新邻点并重复。若 i 也不可能出现，当前分支结束。其余情形回到**未经删除的完整 V**，按 33.3 为 R ∪ V 构造 367 个团，逐团验全部点对，再核覆盖无遗漏。因此只需两类正面证书，找不到证书不能判排除。
+
+### 38.3　逐面复算与停止范围
+
+使用 CPython 3.11，开启断言。沿用 [33.3 的程序](#vol1-33)和[同一份 367 行输入](https://raw.githubusercontent.com/nathanielitty/lower-bounds-for-shannon-capacity/f839cae71ad33e6fa6e4195f01518e11f497ce07/c7/R367.txt)。取该程序开头到函数 assign 结束为止，即在首次出现 tally = Counter() 之前截断，紧接下段。输入的规范化摘要和全部 67161 个旧点对仍按原程序核验。
+
+~~~python
+F = set(range(367))-E
+A = [a for a in product(range(7),repeat=5) if next((i for i in a if i),None)==1]
+assert len(A)==2801
+planes = 7*len(A)
+allp = (1<<planes)-1
+def contain(v):
+    b=bytearray((planes+7)//8)
+    u,r,s,t,w=v
+    for i,(a,c,d,e,f) in enumerate(A):
+        h=7*i+(a*u+c*r+d*s+e*t+f*w)%7
+        b[h>>3] |= 1<<(h%8)
+    return int.from_bytes(b,'little')
+P = {i:contain(R[i]) for i in F}
+def common(S):
+    h=allp
+    for i in S:h&=P[i]
+    return h
+def candidates(i):
+    alist=[]
+    pairs=0
+    for y in bits(cover[i]):
+        dom=common(F.intersection(hits[Y[y]])-{i})&~P[i]
+        if not dom:continue
+        for v,U in alist:
+            if U&dom and not close(Y[y],Y[v]):
+                pairs |= U&dom
+        alist.append((y,dom))
+    return pairs,alist
+def rot5(x):
+    a,b,c,d,e=x
+    return ((b+2)%7,(c-2)%7,(d+2)%7,(e-2)%7,(4-a)%7)
+assert {rot5(R[i]) for i in F}=={R[i] for i in F}
+def orbit(x):
+    L=[]
+    while x not in L:
+        L.append(x)
+        x=rot5(x)
+    return L
+reps=[i for i in sorted(F) if R[i]==min(orbit(R[i]))]
+assert sum(len(orbit(R[i])) for i in reps)==342
+names=[set() for k in range(planes)]
+for j,y in enumerate(Y):
+    if not set(hits[y])&F:continue
+    for k in bits(common(F.intersection(hits[y]))):
+        names[k].add(j)
+def cases(i):
+    M,u=candidates(i)
+    nxt={k:[] for k in bits(M)}
+    for j,m in u:
+        for k in bits(m&M):nxt[k].append(j)
+    return nxt
+def signs(x,y):
+    z=0
+    for j,(a,b) in enumerate(zip(x,y)):
+        if a!=b:z|=1<<(2*j+((a-b)%7==1))
+    return z
+inc = [[(i,signs(R[i],y)) for i in hits[y]] for y in Y]
+def conflict(b):
+    return b&(b>>1)&341
+def prune(V,i):
+    while V:
+        u={}
+        for j in V:
+            for k,d in inc[j]:
+                u[k]=u.get(k,0)|d
+        if not conflict(u.get(i,0)):return set()
+        singles={k for k,b in u.items() if not conflict(b)}
+        if not singles:break
+        V={j for j in V if not any(k in singles for k,d in inc[j])}
+    return V
+
+tally=Counter()
+for i in reps:
+    for k,w in cases(i).items():
+        V=names[k].union(w,free)
+        if not prune(V,i):
+            tally[-1]+=1
+            continue
+        groups,stage=assign(sum(1<<j for j in V))
+        assert len(groups)==367 and stage in (0,1)
+        seen=set()
+        for a,g in enumerate(groups):
+            if g:
+                C=[R[a]]+[Y[j] for j in g]
+                assert all(close(x,y) for x,y in combinations(C,2))
+                seen.update(g)
+        assert seen==V
+        tally[stage]+=1
+print(len(reps),planes,sum(tally.values()),sorted(tally.items()))
+~~~
+
+~~~text
+35 19607 76124 [(-1, 73869), (0, 973), (1, 1282)]
+~~~
+
+依次输出代表数、面数、保留的代表与面配对数、各类证书数。−1 表示重复删除后必需点无法出现，0 与 1 分别是由直接分配和带调整的分配得到的覆盖。两种覆盖的验收条件完全相同。计算只枚举了特定删除域中的候选，不曾穷举所有替换。
+
+[回到卷一 37](#vol1-37) · [研究目录](./README.md)
+
+<a id="vol1-39"></a>
+
+## 39　坐标层的条件覆盖与单次覆盖的严格分离
+
+**摘要**　仍从那份 367 点码出发。这次允许把一个坐标的两层甚至三层一起重排。只要三层不构成连续的一段，仍不可能多放一个输入。在部分区域，最少需要 368 个团才能一次盖住，但只要让下一张覆盖取决于上一步的必选点，就能证明最多放 367 点。
+
+### 39.1　改变旧点可动的范围
+
+沿[第 38 篇](#vol1-38)的 R、F。固定坐标 j 和层号集合 T，要求留下 F 中第 j 坐标不属于 T 的点，记这些点为 F₀。允许的搜索区域为
+
+> W = R ∪ {y ∉ R : y 不与 F₀ 中任何点混淆}。
+
+W 只由 F₀ 决定，因为它也等于 F₀ 连同其闭邻域之外的全部点。F₀ 各点在 W 中孤立。求 W 的独立数就能确定保留 F₀ 的最大码长。以下称覆盖数为用团覆盖 W 的最少团数，团可以重叠。独立数不超过覆盖数。
+
+**与固定整层的区别。** [Pigeonlabs 的公开讨论](https://einsteinarena.com/problems/shannon-capacity-c7-5/threads/262)报告了只改指定层、其余层全部固定时，对所有不含连续三层的层集合的限制。这里仅固定指定层之外的核心点。另 25 个旧点在哪一层都可以舍弃，补入点也可以来自任意层。下面只对列明的层集合给出精确结论。
+
+**定理 102　坐标层的精确值与条件证书。** 将坐标从零编号。对 j = 0,2,4 取 T′ = T，对 j = 1,3 取 T′ = T+2，模七计算。写 06 表示 {0,6}，其余类推。
+
+- 若 |T| ≤ 3 且不含循环连续的三个层号，独立数恰为 367。若 T′ 包含 06 或 45，覆盖数恰为 368，其他情形恰为 367。
+- 若 T′ 为 1256 或 2356，独立数与覆盖数都为 367。
+- 若 T 含循环连续三层，覆盖数至少 378。此项不判定独立数。
+
+在五个坐标中分别选两层有 105 种，选不连续成段的三层有 140 种。其中覆盖数必须多一的分别有 10、30 种。计数按具名坐标和层号，未对无标号同构去重。
+
+**归并。** 以 (2,0,2,0,2) 为中心，38.2 的自同构化为向左移一位并把移到末位的坐标取负。第 j 次幂把所选层移到第零坐标，层号集合正是 T′。第五次幂还允许将 T′ 换为 4−T′。后文只处理第零坐标。
+
+### 39.2　漏一点的覆盖产生必选点
+
+对任意图，取一个大小为 m 的独立集 R，外点池为 V。若 y ∈ V 且 m 个团能盖住 R 及除 y 外的全部 V，则任何更大解都必须包含 y。在 V 中保留 y，去掉与 y 冲突的其他外点。反复操作后，若 m 团覆盖了 R 与余下的 V，原区域的独立数恰为 m。每步保留整个 R，即使部分旧点已不可能出现。第一张覆盖再加一个单点团，还给出原区域的 m+1 团上界。
+
+**对本题的应用。** 每个旧点按 33.2 选一个二元立方体，全部都是团。程序内压缩存放三十张方向表，解压后只读方向数据。下列顺序给出每张表的用途。
+
+1. 013、014、023、024、035、015、025、135、1256 各一张，直接覆盖。按 T 的包含关系和反射即得所有普通情形。
+2. 第十张将 036 比 06 多的 89 个外点分给第三层的 50 个核心点。它们在 06 区中均孤立，故可把原来各自的单点团扩大，覆盖数不增。独立集在这 50 点和 89 个外点中合计至多取 50，其余点在去掉 50 个孤立点后的 06 区中，独立数也不增。
+3. 045、026 各用十张，前九张依次强制九个点，最后一张盖全。045 包含 45，反射后包含 06。因而第二步的起点也有 367 点上界和 368 团上界。
+
+结合反射和取子集，实际覆盖的类别见程序输出。这里仅需知道 F 的确切编号。
+
+### 39.3　单张覆盖所需的下界
+
+**06 区。** 假定它能用 367 个团盖住。每个团必须恰有一个旧点。对每个外点 y 和与之混淆的旧点 i 设一个真假变量，表示 y 归入 i 所在的团。每个外点至少归入一个团。每两个不混淆的外点不能归入同一团。这些条件也足够，因为每个团的所有点对已经检查。
+
+程序从头产生这些子句，尝试寻找一列推出矛盾的推论。核验时使用原始子句的独立副本。每添一个子句，先假定其中每个文字为假，强制满足所有只剩一个选择的子句。若推出冲突，该新子句就是已有条件的推论。这是[反向单位传播检验](https://www.cs.toronto.edu/~fbacchus/csc2512/Readings/drup_proof_checking.pdf#page=2)。最后一条必须是空子句。决策顺序只影响寻找证明，步数耗尽或任一推论不成立均报错。故 06 至少需 368 团，含它或其反射的区域也一样。
+
+**连续三层。** 中间层的全部七进制四元组都允许出现，因为能与它们混淆的核心点均在放开的三层内。设 qᵢ 是完整 i 维七圈强幂的最少覆盖数。每团只能触及一个坐标的至多两层，故 q₀ = 1，qᵢ ≥ ⌈7qᵢ₋₁/2⌉。逐次得到 4、14、49、172 的下界。三个连续层中合计至多有 161 个 R 中的点，其余至少 206 个点两两独立且不能与中间层同团。总数至少为 172+206 = 378。
+
+### 39.4　确定性的证书重放
+
+CPython 3.11，开启断言。标准输入同 [33.3](#vol1-33) 的 367 行整数表。每个方向字符为三十二进制数，五个二进制位从高到低对应五个坐标。零允许原值和加一，一允许原值和减一。方向按 R 编号递增排列，通常只列允许重排的点，其余各占一个单点团。第十张只列前述 50 个中心。
+
+~~~python
+from base64 import b64decode
+from zlib import decompress
+from hashlib import sha256
+from itertools import product, combinations
+
+R = sorted(tuple(map(int, input().split())) for _ in range(367))
+E = {3,29,32,43,60,84,127,144,159,187,189,212,223,
+     230,251,284,287,289,292,315,324,349,352,353,354}
+
+assert len(set(R)) == 367
+assert all(len(x) == 5 and all(0 <= a < 7 for a in x) for x in R)
+assert sha256(' '.join(''.join(map(str, x)) for x in R).encode()
+             ).hexdigest() == (
+    'd520ab2a9b74b927b00d1ca851a20c5f7ed8194dba42cb74486e1be016a7069a'
+)
+
+def close(x, y):
+    return all((a-b) % 7 in (0,1,6) for a,b in zip(x,y))
+
+assert not any(close(x,y) for x,y in combinations(R,2))
+
+raw = decompress(b64decode(''.join('''
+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
+'''.split()),validate=True))
+assert len(raw) == 5113
+assert sha256(raw).hexdigest() == (
+    '05817641de07714072bd195ea08ab72d7a122374bf2c52458e469673ea278e8e'
+)
+d = raw.decode().split()
+assert len(d) == 30
+
+def box(x):
+    return product(*[[(v+a)%7 for a in (-1,0,1)] for v in x])
+
+def cub(x, c):
+    return product(*[
+        (v, (v+1-2*int(b))%7)
+        for v,b in zip(x,format(int(c,32),'05b'))
+    ])
+
+def active(t):
+    return [i for i in range(367) if i in E or R[i][0] in t]
+
+def U(t):
+    q = set(product(range(7),repeat=5)) - set(R)
+    for i in set(range(367))-set(active(t)):
+        q.difference_update(box(R[i]))
+    return q
+
+def check(t, rows):
+    q = U(t)
+    ids = active(t)
+    p = []
+    initial = len(q)
+    for k,r in enumerate(rows):
+        assert len(ids) == len(r)
+        z = q.copy()
+        for i,c in zip(ids,r):
+            z.difference_update(cub(R[i],c))
+        if k == len(rows)-1:
+            assert not z
+        else:
+            y, = z
+            assert all(not close(y,v) for v in p)
+            p.append(y)
+            q.difference_update(box(y))
+            q.add(y)
+    print(''.join(map(str,t)),initial,len(q),len(p))
+
+for s,r in zip("013 014 023 024 035 015 025 135 1256".split(),d[:9]):
+    check(tuple(map(int,s)),[r])
+
+check((0,4,5),d[10:20])
+check((0,2,6),d[20:30])
+
+q = U((0,3,6)) - U((0,6))
+ids = [i for i in range(367) if i not in E and R[i][0] == 3]
+assert len(ids) == len(d[9]) == 50 and len(q) == 89
+for i,c in zip(ids,d[9]):
+    q.difference_update(cub(R[i],c))
+assert not q
+
+centre = (2,0,2,0,2)
+Z = {tuple((a-b)%7 for a,b in zip(R[i],centre))
+     for i in range(367) if i not in E}
+assert {z[1:]+((-z[0])%7,) for z in Z} == Z
+
+reps = "013 014 023 024 035 015 025 135 1256 026 036 045".split()
+for k in (2,3,4):
+    seen = set()
+    for s in reps:
+        t = frozenset(map(int,s))
+        for u in (t,frozenset((4-a)%7 for a in t)):
+            seen.update(frozenset(v) for v in combinations(u,k))
+    assert all(not any({a,(a+1)%7,(a+2)%7}<=t for a in range(7)) for t in seen)
+    assert len(seen)=={2:21,3:28,4:2}[k]
+    special = sum(
+        {0,6} <= t or {4,5} <= t for t in seen
+    )
+    print("classes",k,len(seen),special)
+
+print('three',max(sum((x[j]-a)%7 in (0,1,6) for x in R)
+                  for j in range(5) for a in range(7)))
+
+V=sorted(U((0,6)))
+groups=[[] for i in R]
+clauses=[]
+var=0
+for y in V:
+    now=[]
+    for i,x in enumerate(R):
+        if close(x,y):
+            var+=1
+            now.append(var)
+            groups[i].append((var,y))
+    clauses.append(now)
+for g in groups:
+    clauses.extend([-u,-v] for (u,x),(v,y) in combinations(g,2) if not close(x,y))
+baseN=len(clauses)
+original=list(map(tuple,clauses))
+from collections import defaultdict
+watch=defaultdict(list)
+w=[0]*(2*var+1)
+def add(c):
+    for v in c[:2]:watch[v].append(c)
+for c in clauses:add(c)
+tr=[]
+reasons=[None]*(var+1)
+level=[0]*(var+1)
+start=[]
+def put(v,c):
+    tr.append(v)
+    w[v]=1
+    w[-v]=-1
+    reasons[abs(v)]=c
+    level[abs(v)]=len(start)
+def propagate(t):
+    while t<len(tr):
+        v=-tr[t];t+=1
+        q=watch[v]
+        j=0
+        while j<len(q):
+            c=q[j]
+            if c[0]==v:c[0],c[1]=c[1],v
+            if w[c[0]]!=1:
+                for k in range(2,len(c)):
+                    if w[c[k]]!=-1:
+                        c[k],c[1]=v,c[k]
+                        watch[c[1]].append(c)
+                        q[j]=q[-1];q.pop()
+                        break
+                else:
+                    if w[c[0]]==-1:return c
+                    if w[c[0]]==0:put(c[0],c)
+                    j+=1
+                continue
+            j+=1
+for c in clauses:
+    if len(c)==1:put(c[0],c)
+weights=[0]*(var+1)
+for c in clauses:
+    for v in c:weights[abs(v)]+=1
+bump=20
+proof=[]
+t=0
+for it in range(6000):
+    c=propagate(t)
+    t=len(tr)
+    if c is None:
+        u=max((i for i in range(1,var+1) if not w[i]),key=weights.__getitem__)
+        start.append(t)
+        put(u,None)
+        continue
+    if not start:
+        proof.append([])
+        break
+    curr=set(c)
+    j=len(tr)
+    while sum(level[abs(x)]==len(start) for x in curr)>1:
+        j-=1
+        x=tr[j]
+        if -x in curr:
+            curr.remove(-x)
+            curr.update(reasons[abs(x)])
+            curr.discard(x)
+    c=sorted((x for x in curr if level[abs(x)]),key=lambda v:(-level[abs(v)],v))
+    assert level[abs(c[0])]==len(start)
+    for v in c:weights[abs(v)]+=bump
+    bump+=1+bump//16
+    proof.append(c[:])
+    add(c)
+    k=level[abs(c[1])] if len(c)>1 else 0
+    t=start[k]
+    del start[k:]
+    for v in tr[t:]:
+        w[v]=w[-v]=0
+        level[abs(v)]=0
+    del tr[t:]
+    put(c[0],c)
+else:raise ValueError('stop')
+
+def check_rup(clauses, log):
+    occ = defaultdict(list)
+    units = []
+
+    def add(c):
+        if len(c) == 1:
+            units.append(c[0])
+        for x in c:
+            occ[x].append(c)
+
+    for c in clauses:
+        add(c)
+
+    assert log and log[-1] == []
+    for e in log:
+        todo = units + [-x for x in e]
+        seen = set()
+        while todo:
+            a = todo.pop()
+            if a in seen:
+                continue
+            if -a in seen:
+                break
+            seen.add(a)
+            for c in occ[-a]:
+                live = [x for x in c if -x not in seen]
+                if not live:
+                    todo.append(-a)
+                    break
+                if len(live) == 1:
+                    todo.append(live[0])
+        else:
+            raise AssertionError("invalid proof clause")
+        add(e)
+
+check_rup(original,proof)
+print(len(V),var,baseN,len(proof),sum(map(len,proof)))
+~~~
+
+~~~text
+013 1227 1227 0
+014 876 876 0
+023 1127 1127 0
+024 1035 1035 0
+035 1092 1092 0
+015 1309 1309 0
+025 1113 1113 0
+135 1038 1038 0
+1256 1607 1607 0
+045 1262 998 9
+026 1194 1047 9
+classes 2 21 2
+classes 3 28 6
+classes 4 2 0
+three 161
+751 2969 24986 664 9213
+~~~
+
+前十一行依次为层号、原外点数、最后剩余外点数、强制次数。接下三行按选层数列代表归并后的第零坐标具名集合数和特殊集合数。随后是任意坐标连续三层最多包含的旧点数。末行依次为 06 的外点数、变量数、原子句数、证明子句数和证明文字总数。
+
+条件覆盖在这里能证明不存在更大的解。不同分支用的团不必来自同一张划分表，不能把这份证明直接用作逐输入的编码器。连续三层的独立数以及一般的五次强幂仍要另求。
+
+**与公开界的关系。** 截至 2027 年 1 月 1 日，这里使用 [O’Neill 等 2026 年 11 月 24 日稿](https://charlesponeill.com/maths-releases/seven-cycle-five/seven-cycle-five.pdf)的四次幂 112 上界及 [Polak 与 Schrijver 的附录](https://arxiv.org/pdf/1808.07438#page=4)的五次幂 367 点构造。前者作为引文使用，后者复验了具体点集。一般块长的容量比较另见[公开汇总及其核验标记](https://teorth.github.io/optimizationproblems/constants/9a.html)。本篇没有得到 368 点码。第 34 至 39 篇分别限制了累计增益、可用的比较证书和两种实际码的延拓，七边形香农容量仍未确定。
+
+[回到卷一 38](#vol1-38) · [研究目录](./README.md)
