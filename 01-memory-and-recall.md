@@ -2,7 +2,7 @@
 
 **卷一　博弈值、表示与信息复杂度　·　01–09 正册**
 
-[研究目录](./README.md) · [01　博弈值与协调率](#vol1-01) · [02　记忆与回查](#vol1-02) · [03　在线状态](#vol1-03) · [04　前缀冲突](#vol1-04) · [05　外部费用](#vol1-05) · [06　共享预算](#vol1-06) · [07　择一交付](#vol1-07) · [08　付费观察](#vol1-08) · [09　共享读取](#vol1-09) · [10　记忆率计算](./01-memory-and-recall-continued.md#vol1-10) · [11　查询权限](./01-memory-and-recall-continued.md#vol1-11) · [12　集中记忆](./01-memory-and-recall-continued.md#vol1-12) · [13　张量与通信](./01-memory-and-recall-continued.md#vol1-13) · [14　平面询价](./01-memory-and-recall-continued.md#vol1-14) · [15　共享中继](./01-memory-and-recall-continued.md#vol1-15) · [16　逐坐标误判](./01-memory-and-recall-continued.md#vol1-16) · [原研究稿 01 与勘误](#legacy-01)
+[研究目录](./README.md) · [01　博弈值与协调率](#vol1-01) · [02　记忆与回查](#vol1-02) · [03　在线状态](#vol1-03) · [04　前缀冲突](#vol1-04) · [05　外部费用](#vol1-05) · [06　共享预算](#vol1-06) · [07　择一交付](#vol1-07) · [08　付费观察](#vol1-08) · [09　共享读取](#vol1-09) · [10　记忆率计算](./01-memory-and-recall-continued.md#vol1-10) · [11　查询权限](./01-memory-and-recall-continued.md#vol1-11) · [12　集中记忆](./01-memory-and-recall-continued.md#vol1-12) · [13　张量与通信](./01-memory-and-recall-continued.md#vol1-13) · [14　平面询价](./01-memory-and-recall-continued.md#vol1-14) · [15　共享中继](./01-memory-and-recall-continued.md#vol1-15) · [16　逐坐标误判](./01-memory-and-recall-continued.md#vol1-16) · [17　多尺度询价](./01-memory-and-recall-continued.md#vol1-17) · [18　共同答案](./01-memory-and-recall-continued.md#vol1-18) · [19　近最优编码](./01-memory-and-recall-continued.md#vol1-19) · [原研究稿 01 与勘误](#legacy-01)
 
 三枚按钮中恰有一枚会触发陷阱。面对已经选定的陷阱，玩家可以私下抽签。若要保证每次都过关，知情者可以先送来一条提示。我们依次改变提示的使用规则，追踪同一个数 $`v=2/3`$ 如何决定长期所需的信息量，以及它在有限长度下遗漏了什么。
 
@@ -24,8 +24,11 @@
 | 14 | 点位未知，交付一棵足够短的具名树 | 距离询价、精查与重复执行费 |
 | 15 | 只有指定的点须作答，每对中继共用一名接收者 | 取到通信下界的最短块长与超额位数 |
 | 16 | 允许每个位置有给定的误判率 | 定长报告位数与中继通信费 |
+| 17 | 只能询问有持久误差的距离 | 询价次数、轮数与构树运算 |
+| 18 | 所有接收者在每次抽签下都须同答 | 答案数与共享中继的最低通信费 |
+| 19 | 编码程序须能确定性地生成并核验 | 报告长度、公共随机位与构造费用 |
 
-卷内编号与原研究稿编号分列。第 10–16 篇收入[卷一续册](./01-memory-and-recall-continued.md)。正册文末保留[原研究稿 01 全文](#legacy-01)及两段可直接运行的复算程序。全卷 $`\log`$ 以 2 为底，$`\ln`$ 为自然对数。
+卷内编号与原研究稿编号分列。第 10–19 篇收入[卷一续册](./01-memory-and-recall-continued.md)。正册文末保留[原研究稿 01 全文](#legacy-01)及两段可直接运行的复算程序。全卷 $`\log`$ 以 2 为底，$`\ln`$ 为自然对数。
 
 <a id="vol1-01"></a>
 
